@@ -110,6 +110,27 @@ test('machine history is public hourly state, scoped jobs/events and true null s
   expect((await req(`/sessions/${s.sessionId}/machines/M25/history`)).status).toBe(400);
 });
 
+test('machine history freezes events added later at the last visible hour', async () => {
+  const s = await advance(await newSession('AUTO'));
+  const history = `/sessions/${s.sessionId}/machines/M1/history`;
+  const first = await req(history + '?limit=1');
+  const cursor = first.body.data.nextCursor;
+  expect(cursor).toBeTruthy();
+  const before = await req(history + '?cursor=' + cursor);
+  expect(before.status).toBe(200);
+  expect(before.body.data.items).toHaveLength(1);
+  const original = before.body.data.items[0];
+  expect(original.hour).toBe(1);
+  expect(original.eventIds).toHaveLength(1);
+
+  await advance(s); // Starts CM on M1 at hour 1.
+  const repeated = await req(history + '?cursor=' + cursor);
+  expect(repeated.status).toBe(200);
+  expect(repeated.body.data.items).toEqual([original]);
+  const fresh = await req(history);
+  expect(fresh.body.data.items.find(item => item.hour === 1).eventIds).toHaveLength(2);
+});
+
 test('Compare uses hour zero and window metrics; What-if preserves the live session, history and decision audit',async()=>{
   let s=await newSession('AUTO');for(let i=0;i<3;i++)s=await advance(s);
   const compare=await req(`/sessions/${s.sessionId}/comparisons`,{body:{expectedRevision:s.revision,hours:2}});expect(compare.status).toBe(201);

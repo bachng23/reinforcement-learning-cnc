@@ -241,13 +241,14 @@ const events = (user, id, query) => readTransaction(user, id, async (tx, row, cu
 });
 const history = (user, id, machineId, query) => readTransaction(user, id, async (tx, row, current) => {
   const context = { actor: current.id, role: current.role, id, kind: 'history', machineId };
-  const cursor = query.cursor ? cursorDecode(query.cursor, context) : { last: -1, max: row.hour };
-  if (cursor.max > row.hour) fail(400, 'SC_MATCHPPO_CURSOR_INVALID', 'Cursor watermark is outside this session');
+  const cursor = query.cursor ? cursorDecode(query.cursor, context) : { last: -1, max: row.hour, eventMax: row.eventSequence };
+  if (cursor.max > row.hour || !Number.isSafeInteger(cursor.eventMax) || cursor.eventMax < 0 || cursor.eventMax > row.eventSequence)
+    fail(400, 'SC_MATCHPPO_CURSOR_INVALID', 'Cursor watermark is outside this session');
   const rows = await tx.scMatchPpoObservation.findMany({ where: { sessionId: id, hour: { gt: cursor.last, lte: cursor.max } }, orderBy: { hour: 'asc' }, take: query.limit + 1 });
   const selected = rows.slice(0, query.limit), first = selected[0]?.hour, last = selected.at(-1)?.hour;
-  const eventRows = selected.length ? await tx.scMatchPpoEvent.findMany({ where: { sessionId: id, machineId, hour: { gte: first, lte: last } }, orderBy: { sequence: 'asc' } }) : [];
+  const eventRows = selected.length ? await tx.scMatchPpoEvent.findMany({ where: { sessionId: id, machineId, sequence: { lte: cursor.eventMax }, hour: { gte: first, lte: last } }, orderBy: { sequence: 'asc' } }) : [];
   const items = selected.map(r => ({ hour: r.hour, machine: r.payloadJson.machines.find(m => m.id === machineId),
     activeJobs: r.payloadJson.activeJobs.filter(j => j.machineId === machineId), eventIds: eventRows.filter(e => e.hour === r.hour).map(e => e.eventId) }));
-  return pageInfo(row, items, rows.length > query.limit ? cursorEncode({ context, last, max: cursor.max }) : null);
+  return pageInfo(row, items, rows.length > query.limit ? cursorEncode({ context, last, max: cursor.max, eventMax: cursor.eventMax }) : null);
 });
 module.exports = { create, command, analysis, capabilities, read, events, history, runtime, validateProposal, validateComparison };
