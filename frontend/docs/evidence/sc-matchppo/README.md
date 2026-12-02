@@ -43,6 +43,7 @@ Viewports: desktop 1440×900, 1920×1080, 2560×1440 and narrow 390×844. Full-p
 
 - Base `frontend-redesign@f8ebf7cbbd78d31b944b168b4a37174893f68489`.
 - Backend PR [#76](https://github.com/bachng23/reinforcement-learning-cnc/pull/76), checked at `2b6d8b7c59490e5379340d1ae149b99e5cad2c33`.
+- Target advanced to `66099030c54675db20522958040504a8d7cf68ed` during handoff, merging #76 and [Flex acceptance #77](https://github.com/bachng23/reinforcement-learning-cnc/pull/77). No frontend files/public-schema fields changed in those target updates. The Flex ledger continues to mark actual runtime/staging checks blocked; its fixture-viewer checks do not replace product-UI or checkpoint-backed acceptance.
 - Public OpenAPI **1.0.0**, schema/examples sourced from `691f46c0808bdaf2c7ecd6ac9dcf21ab52c82953` and unchanged at `2b6d8b7`.
 - **M2_INTEGRATION_PENDING / M3_FLEX_SIGNOFF_PENDING**: no staging origin, owner checkpoint/private runtime source or joint browser release was supplied. No real integrated trace or Flex sign-off is claimed.
 - The main entry stays on the existing JCST flow until real acceptance. There is no browser-to-internal-runtime path or real-mode fixture fallback.
