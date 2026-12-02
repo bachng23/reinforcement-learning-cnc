@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import "./research.css";
 import "./simulation.css";
+import "./sc-matchppo.css";
 
 export const metadata: Metadata = {
   title: "MCC Workspace",

@@ -1,0 +1,411 @@
+/* SC-MatchPPO extends the existing AIMS research console tokens and panels. */
+.sc-workspace {
+  max-width: 1920px;
+}
+.sc-workspace h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0 8px;
+}
+.sc-workspace small,
+.sc-dialog small {
+  overflow-wrap: anywhere;
+}
+.sc-setup-fields,
+.sc-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 16px;
+}
+.sc-kpis {
+  margin: 12px 0;
+}
+.sc-kpis dt {
+  color: var(--color-ash-gray);
+  font-size: 11px;
+}
+.sc-kpis dd {
+  font-size: 25px;
+  font-weight: 600;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin: 14px 0;
+}
+.sc-speed select {
+  min-width: 76px;
+}
+.sc-lines {
+  display: grid;
+  gap: 16px;
+}
+.sc-line {
+  border: 1px solid var(--color-stone-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.sc-line > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--color-ash-gray);
+  margin-bottom: 10px;
+}
+.sc-line-link {
+  font-weight: 700;
+  color: var(--color-slate-text);
+}
+.sc-machine-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+.sc-machine {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-stone-border);
+  border-radius: 7px;
+  background: var(--color-cloud-white);
+  font-size: 11px;
+}
+.sc-machine strong {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 15px;
+}
+.sc-machine strong small {
+  font-size: 9px;
+  color: var(--color-ash-gray);
+  font-weight: 400;
+}
+.sc-machine[data-status="FAILED"] {
+  border-color: #db8990;
+  background: #fff7f7;
+}
+.sc-machine[data-status="IN_SERVICE"] {
+  border-color: #8caee5;
+  background: var(--color-sky-tint);
+}
+.sc-machine[aria-pressed="true"] {
+  outline: 2px solid var(--color-chartwell-blue);
+  outline-offset: 2px;
+}
+.sc-machine [data-sensor="DROPOUT"] {
+  color: #966013;
+  border-left: 2px dashed currentColor;
+  padding-left: 5px;
+}
+.sc-machine [data-sensor="NOT_INSTRUMENTED"] {
+  color: var(--color-ash-gray);
+}
+.sc-machine [data-sensor="AVAILABLE"] {
+  color: #27775a;
+}
+.sc-workers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.sc-workers article,
+.sc-job {
+  padding: 12px;
+  border: 1px solid var(--color-stone-border);
+  border-radius: 7px;
+  font-size: 12px;
+}
+.sc-workers h3 {
+  margin: 0 0 7px;
+}
+.sc-workers small {
+  display: block;
+  margin-top: 7px;
+}
+.sc-costs,
+.sc-provenance,
+.sc-detail-values {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  margin: 14px 0;
+}
+.sc-costs > div,
+.sc-provenance > div,
+.sc-detail-values > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sc-provenance dd {
+  overflow-wrap: anywhere;
+  max-width: 75%;
+}
+.sc-line-select {
+  max-width: 360px;
+  margin: 0 0 12px;
+}
+.sc-scene {
+  position: relative;
+  height: 510px;
+  min-height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--color-stone-border);
+  border-radius: 8px;
+  background: var(--color-canvas-fog);
+}
+.sc-scene canvas {
+  position: absolute;
+  inset: 0;
+}
+.sc-scene:fullscreen {
+  height: 100vh;
+  border-radius: 0;
+}
+.sc-scene-tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+.sc-scene .sim-twin-marker,
+.sc-scene .sim-tech-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  background: white;
+  color: var(--color-slate-text);
+  border: 1px solid var(--color-stone-border);
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10px;
+  box-shadow: 0 2px 6px #23344114;
+}
+.sc-scene .sim-twin-marker strong,
+.sc-scene .sim-twin-marker span {
+  display: block;
+}
+.sc-scene .sim-twin-marker[data-status="Breakdown"] {
+  color: #ba3d44;
+}
+.sc-scene .sim-twin-marker[data-status="In service"] {
+  color: #266df0;
+}
+.sc-scene .sim-twin-marker[data-muted="true"],
+.sc-scene .sim-tech-marker[data-muted="true"] {
+  opacity: 0.6;
+}
+.sc-scene .sim-twin-marker[aria-pressed="true"],
+.sc-scene .sim-tech-marker[aria-pressed="true"] {
+  outline: 2px solid #266df0;
+}
+.sc-scene .sim-twin-terminal {
+  pointer-events: none;
+  background: #fafafbd9;
+  color: var(--color-ash-gray);
+}
+.sc-station-picker {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sc-activity ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sc-activity li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 12px;
+  border-top: 1px solid var(--color-stone-border);
+  padding: 12px 0;
+  font-size: 12px;
+  align-items: start;
+}
+.sc-activity small,
+.sc-machine-events small {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-ash-gray);
+}
+.sc-activity li[data-event="MACHINE_FAILED"],
+.sc-activity li[data-event="SENSOR_LOST"] {
+  color: #a54340;
+}
+.dialog-backdrop:has(.sc-dialog) .review-dialog {
+  width: min(1050px, calc(100vw - 32px));
+  max-width: 1050px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.sc-dialog > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.sc-dialog h2 {
+  font-size: 21px;
+  font-weight: 600;
+}
+.sc-dialog h3 {
+  margin: 18px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sc-dialog p {
+  margin: 6px 0 10px;
+}
+.sc-assignment-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.sc-assignment-editor textarea {
+  width: 100%;
+  min-height: 80px;
+}
+.sc-confirmation,
+.sc-preview-controls {
+  border-top: 1px solid var(--color-stone-border);
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.sc-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+.sc-preview-controls .sim-footnote {
+  flex-basis: 100%;
+}
+.sc-machine-events {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+.sc-machine-events li {
+  padding: 10px;
+  border-left: 2px solid var(--color-stone-border);
+}
+.sc-machine-events time {
+  display: block;
+  color: var(--color-ash-gray);
+  margin-bottom: 4px;
+}
+.sc-machine-events li[data-selected="true"],
+.sc-job[data-selected="true"] {
+  background: var(--color-sky-tint);
+}
+.sc-sensor-chart svg,
+.sc-comparison-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 140px;
+}
+.sc-sensor-chart figcaption,
+.sc-comparison-chart figcaption {
+  font-size: 12px;
+  margin: 12px 0;
+}
+.sc-sensor-chart text,
+.sc-comparison-chart text {
+  font-size: 11px;
+  fill: var(--color-ash-gray);
+}
+.sc-analysis-lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sc-analysis-lanes > article {
+  padding: 14px;
+  border: 1px solid var(--color-stone-border);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.sc-analysis-lanes ul {
+  padding-left: 16px;
+  margin-top: 12px;
+}
+.sc-analysis td[data-improvement="true"] {
+  color: #27775a;
+}
+.sc-workspace :is(button, a, input, select, textarea):focus-visible,
+.sc-dialog :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-chartwell-blue);
+  outline-offset: 3px;
+}
+.sc-workspace .sim-provenance {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .sc-machine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sc-assignment-fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .sc-scene .sim-twin-marker:not(.sim-twin-terminal) span {
+    display: none;
+  }
+  .sc-machine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sc-activity li {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+  .sc-activity li > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .sc-analysis-lanes {
+    grid-template-columns: 1fr;
+  }
+  .sc-scene {
+    height: 430px;
+  }
+  .sc-dialog > header {
+    position: sticky;
+    top: -22px;
+    background: var(--color-cloud-white);
+    z-index: 3;
+    padding: 10px 0;
+  }
+  .sc-provenance > div {
+    display: block;
+  }
+  .sc-provenance dd {
+    max-width: 100%;
+  }
+  .sc-workspace .sim-control-actions {
+    flex-wrap: wrap;
+  }
+}
