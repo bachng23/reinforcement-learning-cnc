@@ -1,0 +1,72 @@
+{
+  "kind": "response",
+  "schema": "EventPage",
+  "status": 200,
+  "payload": {
+    "success": true,
+    "data": {
+      "sessionId": "10000000-0000-4000-8000-000000000001",
+      "revision": 8,
+      "hour": 4,
+      "stepSeconds": 3600,
+      "items": [
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsImZhaWx1cmU6MTpNMSJd",
+          "hour": 1,
+          "type": "MACHINE_FAILED",
+          "lineId": "L1",
+          "machineId": "M1",
+          "technicianId": null,
+          "jobId": null,
+          "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd",
+          "sequence": 1
+        },
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIkNNX1NUQVJURUQ6am9iOjE6TTEiXQ",
+          "hour": 1,
+          "type": "CM_STARTED",
+          "lineId": "L1",
+          "machineId": "M1",
+          "technicianId": "T1",
+          "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MTpNMSJd",
+          "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd",
+          "sequence": 2
+        },
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIkNNX0NPTVBMRVRFRDpqb2I6MTpNMSJd",
+          "hour": 3,
+          "type": "CM_COMPLETED",
+          "lineId": "L1",
+          "machineId": "M1",
+          "technicianId": "T1",
+          "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MTpNMSJd",
+          "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd",
+          "sequence": 3
+        },
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIlBNX1NUQVJURUQ6am9iOjM6TTgiXQ",
+          "hour": 3,
+          "type": "PM_STARTED",
+          "lineId": "L2",
+          "machineId": "M8",
+          "technicianId": "T2",
+          "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MzpNOCJd",
+          "incidentId": null,
+          "sequence": 4
+        },
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIlBNX0NPTVBMRVRFRDpqb2I6MzpNOCJd",
+          "hour": 4,
+          "type": "PM_COMPLETED",
+          "lineId": "L2",
+          "machineId": "M8",
+          "technicianId": "T2",
+          "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MzpNOCJd",
+          "incidentId": null,
+          "sequence": 5
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+}

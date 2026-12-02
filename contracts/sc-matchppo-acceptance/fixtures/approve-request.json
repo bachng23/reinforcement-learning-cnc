@@ -1,0 +1,10 @@
+{
+  "kind": "request",
+  "schema": "Command",
+  "payload": {
+    "command": "approve",
+    "expectedRevision": 3,
+    "proposalId": "scp1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCIxNDlkNjM4MzIzNjY4ZTg0OGIwYjgzZGUxZjA3MjZiMjQ4MzEwODk2MDBkNzUwMTZkNzRkMjgxNzc5MGQwYjEwIl0",
+    "reason": "Reviewed assignment"
+  }
+}

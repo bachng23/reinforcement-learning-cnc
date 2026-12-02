@@ -1,0 +1,5 @@
+# Exact producer bytes are checked against provenance.json on Windows and Linux.
+openapi.json -text
+producer-examples.json -text
+producer-fixture.cjs -text
+producer-public.cjs -text

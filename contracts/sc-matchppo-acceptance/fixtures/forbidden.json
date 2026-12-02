@@ -1,0 +1,12 @@
+{
+  "kind": "error",
+  "status": 403,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "Synthetic acceptance example"
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}
