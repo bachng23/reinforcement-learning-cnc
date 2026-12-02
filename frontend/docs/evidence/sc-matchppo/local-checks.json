@@ -1,0 +1,41 @@
+{
+  "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+  "verifiedAt": "2026-12-02T16:04:07.453Z",
+  "results": [
+    {
+      "name": "contracts",
+      "command": "npm run contracts:check",
+      "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+      "exitCode": 0,
+      "durationSeconds": 1
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+      "exitCode": 0,
+      "durationSeconds": 11
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+      "exitCode": 0,
+      "durationSeconds": 5
+    },
+    {
+      "name": "unit",
+      "command": "npm test -- --maxWorkers=3",
+      "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+      "exitCode": 0,
+      "durationSeconds": 34
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "sourceSha": "4b272632815347600990f22d03c62636cf19abb7",
+      "exitCode": 0,
+      "durationSeconds": 39
+    }
+  ]
+}

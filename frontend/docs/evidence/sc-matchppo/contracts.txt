@@ -1,0 +1,6 @@
+Source SHA: 4b272632815347600990f22d03c62636cf19abb7
+Command: npm run contracts:check
+
+
+> cnc-research-console@0.1.0 contracts:check
+> node scripts/generate-operations-types.mjs --check && node scripts/generate-demo-types.mjs --check && node scripts/generate-sc-matchppo-types.mjs --check

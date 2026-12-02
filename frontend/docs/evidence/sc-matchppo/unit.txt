@@ -1,0 +1,15 @@
+Source SHA: 4b272632815347600990f22d03c62636cf19abb7
+Command: npm test -- --maxWorkers=3
+
+
+> cnc-research-console@0.1.0 test
+> vitest run --maxWorkers=3
+
+
+ RUN  v4.1.11 C:/Users/ADMIN/Desktop/đồ án tốt nghiệp/sc-matchppo/frontend
+
+
+ Test Files  39 passed (39)
+      Tests  294 passed (294)
+   Start at  00:02:55
+   Duration  33.03s (transform 2.50s, setup 9.85s, import 7.28s, tests 38.01s, environment 35.06s)
