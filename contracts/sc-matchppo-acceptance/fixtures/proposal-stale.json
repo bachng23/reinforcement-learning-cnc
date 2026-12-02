@@ -1,0 +1,12 @@
+{
+  "kind": "error",
+  "status": 409,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "PROPOSAL_MISMATCH",
+      "message": "Synthetic acceptance example"
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}

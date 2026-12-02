@@ -1,0 +1,33 @@
+{
+  "kind": "response",
+  "schema": "Capabilities",
+  "status": 200,
+  "payload": {
+    "success": true,
+    "data": {
+      "name": "SC-MatchPPO",
+      "available": true,
+      "releaseId": "sc-matchppo-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stepSeconds": 3600,
+      "hours": 96,
+      "policies": [
+        "sc-matchppo",
+        "dynamic-priority"
+      ],
+      "presets": [
+        {
+          "id": "stable-50",
+          "initialCoverage": 0.5,
+          "dropoutHour": null,
+          "dropoutCoverage": null
+        },
+        {
+          "id": "dropout-50",
+          "initialCoverage": 0.5,
+          "dropoutHour": 48,
+          "dropoutCoverage": 0.16666666666666666
+        }
+      ]
+    }
+  }
+}

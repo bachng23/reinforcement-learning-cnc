@@ -1,0 +1,12 @@
+{
+  "kind": "error",
+  "status": 409,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "SC_MATCHPPO_STALE",
+      "message": "Synthetic acceptance example"
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}

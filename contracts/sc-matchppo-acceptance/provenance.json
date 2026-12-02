@@ -1,0 +1,23 @@
+{
+  "baseSha": "f8ebf7cbbd78d31b944b168b4a37174893f68489",
+  "producerSha": "873d16c3c0ed9f10b50812c6cb2b0b5ab7da8d9a",
+  "evidence": "SYNTHETIC_CONTRACT_ONLY_NOT_RUNTIME_OR_STAGING_ACCEPTANCE",
+  "files": {
+    "openapi.json": {
+      "source": "backend/docs/sc-matchppo.openapi.json",
+      "sha256": "a982852fccd147ffaf9146435b22afe4b64504e49d36ecfe08cb744af08a07b1"
+    },
+    "producer-examples.json": {
+      "source": "backend/docs/sc-matchppo-examples.json",
+      "sha256": "f982dcf6cdc994d96d6f4f329a0a422ccb5a436f7bac452ec1804a44dd7c009c"
+    },
+    "producer-fixture.cjs": {
+      "source": "backend/tests/helpers/sc-matchppo-fixture.js",
+      "sha256": "84c8f2d272f9f6e31187acaf46c89b4689e8c473fde14e0c0ba0b0cd4a10abec"
+    },
+    "producer-public.cjs": {
+      "source": "backend/src/research/sc-matchppo-public.js",
+      "sha256": "f7dda9c79ea694681355977611b2aaa05f16024849012b246c09f1262315e2dd"
+    }
+  }
+}

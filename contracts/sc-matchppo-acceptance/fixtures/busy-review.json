@@ -1,0 +1,957 @@
+{
+  "kind": "response",
+  "schema": "Session",
+  "status": 200,
+  "payload": {
+    "success": true,
+    "data": {
+      "sessionId": "10000000-0000-4000-8000-000000000001",
+      "revision": 5,
+      "status": "REVIEW",
+      "hour": 2,
+      "stepSeconds": 3600,
+      "preset": "dropout-50",
+      "seed": 991234321,
+      "reviewMode": "MANUAL",
+      "releaseId": "sc-matchppo-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observation": {
+        "hour": 2,
+        "stepSeconds": 3600,
+        "complete": false,
+        "remainingShiftHours": 2,
+        "machines": [
+          {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 2,
+            "status": "IN_SERVICE",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              2,
+              0.5
+            ],
+            "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd"
+          },
+          {
+            "id": "M2",
+            "lineId": "L1",
+            "position": 2,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              3,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M3",
+            "lineId": "L1",
+            "position": 3,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              4,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M4",
+            "lineId": "L1",
+            "position": 4,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              5,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M5",
+            "lineId": "L1",
+            "position": 5,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              6,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M6",
+            "lineId": "L1",
+            "position": 6,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              7,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M7",
+            "lineId": "L2",
+            "position": 1,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              8,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M8",
+            "lineId": "L2",
+            "position": 2,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              9,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M9",
+            "lineId": "L2",
+            "position": 3,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              10,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M10",
+            "lineId": "L2",
+            "position": 4,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              11,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M11",
+            "lineId": "L2",
+            "position": 5,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              12,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M12",
+            "lineId": "L2",
+            "position": 6,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              13,
+              0.5
+            ],
+            "incidentId": null
+          },
+          {
+            "id": "M13",
+            "lineId": "L3",
+            "position": 1,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M14",
+            "lineId": "L3",
+            "position": 2,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M15",
+            "lineId": "L3",
+            "position": 3,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M16",
+            "lineId": "L3",
+            "position": 4,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M17",
+            "lineId": "L3",
+            "position": 5,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M18",
+            "lineId": "L3",
+            "position": 6,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M19",
+            "lineId": "L4",
+            "position": 1,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M20",
+            "lineId": "L4",
+            "position": 2,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M21",
+            "lineId": "L4",
+            "position": 3,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M22",
+            "lineId": "L4",
+            "position": 4,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M23",
+            "lineId": "L4",
+            "position": 5,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          },
+          {
+            "id": "M24",
+            "lineId": "L4",
+            "position": 6,
+            "ageHours": 2,
+            "status": "OPERATING",
+            "sensorStatus": "NOT_INSTRUMENTED",
+            "sensor": null,
+            "incidentId": null
+          }
+        ],
+        "lines": [
+          {
+            "id": "L1",
+            "unavailableMachines": 1,
+            "shutdown": false
+          },
+          {
+            "id": "L2",
+            "unavailableMachines": 0,
+            "shutdown": false
+          },
+          {
+            "id": "L3",
+            "unavailableMachines": 0,
+            "shutdown": false
+          },
+          {
+            "id": "L4",
+            "unavailableMachines": 0,
+            "shutdown": false
+          }
+        ],
+        "technicians": [
+          {
+            "id": "T1",
+            "onDuty": true,
+            "busyHours": 1
+          },
+          {
+            "id": "T2",
+            "onDuty": true,
+            "busyHours": 0
+          },
+          {
+            "id": "T3",
+            "onDuty": true,
+            "busyHours": 0
+          }
+        ],
+        "activeJobs": [
+          {
+            "technicianId": "T1",
+            "machineId": "M1",
+            "kind": "CM",
+            "durationHours": 2,
+            "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MTpNMSJd",
+            "startHour": 1,
+            "endHour": 3,
+            "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd"
+          }
+        ],
+        "metrics": {
+          "hours": 2,
+          "pmStarts": 0,
+          "cmStarts": 1,
+          "lineShutdownHours": 0,
+          "machineDowntimeHours": 2,
+          "availability": 0.9583333333333334,
+          "costs": {
+            "pm": 0,
+            "cm": 7,
+            "machineDowntime": 4,
+            "lineShutdown": 0,
+            "setup": 1,
+            "total": 12
+          }
+        }
+      },
+      "pendingProposal": {
+        "releaseId": "sc-matchppo-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "proposalId": "scp1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJiOGQ3MGY2NDQxMTc0ZjEzMDQwYWJkOTg1YWU4ZjQxYmU3MzMzMjhlYjAyZDQzMTUxN2QwNjMwOGNkZDE1Mjg0Il0",
+        "hour": 2,
+        "assignments": [],
+        "options": [
+          {
+            "technicianId": "T1",
+            "machineId": "M1",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M2",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M3",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M4",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M5",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M6",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M7",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M8",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M9",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M10",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M11",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M12",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M13",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M14",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M15",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M16",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M17",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M18",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M19",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M20",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M21",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M22",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M23",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T1",
+            "machineId": "M24",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M1",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M2",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M3",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M4",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M5",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M6",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M7",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M8",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M9",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M10",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M11",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M12",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M13",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M14",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M15",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M16",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M17",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M18",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M19",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M20",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M21",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M22",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M23",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T2",
+            "machineId": "M24",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M1",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M2",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M3",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M4",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M5",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M6",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M7",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M8",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M9",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M10",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M11",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M12",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M13",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M14",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M15",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M16",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M17",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M18",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M19",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M20",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M21",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M22",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M23",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          },
+          {
+            "technicianId": "T3",
+            "machineId": "M24",
+            "kind": "PM",
+            "durationHours": 1,
+            "allowed": true,
+            "reasons": []
+          }
+        ]
+      },
+      "costUnit": "SIMULATION_COST_UNITS",
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  }
+}

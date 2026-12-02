@@ -1,0 +1,991 @@
+{
+  "kind": "response",
+  "schema": "Analysis",
+  "status": 201,
+  "payload": {
+    "success": true,
+    "data": {
+      "analysisId": "10000000-0000-4000-8000-000000000002",
+      "sessionId": "10000000-0000-4000-8000-000000000001",
+      "sourceRevision": 3,
+      "sourceHour": 1,
+      "kind": "COMPARE",
+      "preset": "dropout-50",
+      "seed": 991234321,
+      "releaseId": "sc-matchppo-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "requestedHours": 4,
+      "startHour": 0,
+      "endHour": 4,
+      "costUnit": "SIMULATION_COST_UNITS",
+      "primary": {
+        "policy": "sc-matchppo",
+        "steps": [
+          {
+            "hour": 0,
+            "assignments": [],
+            "events": [
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiZXZlbnQiLCJmYWlsdXJlOjE6TTEiXQ",
+                "hour": 1,
+                "type": "MACHINE_FAILED",
+                "lineId": "L1",
+                "machineId": "M1",
+                "technicianId": null,
+                "jobId": null,
+                "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiaW5jaWRlbnQiLCJmYWlsdXJlOjE6TTEiXQ"
+              }
+            ],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 2
+              }
+            }
+          },
+          {
+            "hour": 1,
+            "assignments": [
+              {
+                "technicianId": "T1",
+                "machineId": "M1",
+                "kind": "CM",
+                "durationHours": 2
+              }
+            ],
+            "events": [
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiZXZlbnQiLCJDTV9TVEFSVEVEOmpvYjoxOk0xIl0",
+                "hour": 1,
+                "type": "CM_STARTED",
+                "lineId": "L1",
+                "machineId": "M1",
+                "technicianId": "T1",
+                "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5Iiwiam9iIiwiam9iOjE6TTEiXQ",
+                "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiaW5jaWRlbnQiLCJmYWlsdXJlOjE6TTEiXQ"
+              }
+            ],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 1,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 7,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 1,
+                "total": 10
+              }
+            }
+          },
+          {
+            "hour": 2,
+            "assignments": [],
+            "events": [
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiZXZlbnQiLCJDTV9DT01QTEVURUQ6am9iOjE6TTEiXQ",
+                "hour": 3,
+                "type": "CM_COMPLETED",
+                "lineId": "L1",
+                "machineId": "M1",
+                "technicianId": "T1",
+                "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5Iiwiam9iIiwiam9iOjE6TTEiXQ",
+                "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiaW5jaWRlbnQiLCJmYWlsdXJlOjE6TTEiXQ"
+              }
+            ],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 0,
+              "availability": 1,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 0,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 0
+              }
+            }
+          },
+          {
+            "hour": 3,
+            "assignments": [
+              {
+                "technicianId": "T2",
+                "machineId": "M8",
+                "kind": "PM",
+                "durationHours": 1
+              }
+            ],
+            "events": [
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiZXZlbnQiLCJQTV9TVEFSVEVEOmpvYjozOk04Il0",
+                "hour": 3,
+                "type": "PM_STARTED",
+                "lineId": "L2",
+                "machineId": "M8",
+                "technicianId": "T2",
+                "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5Iiwiam9iIiwiam9iOjM6TTgiXQ",
+                "incidentId": null
+              },
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5IiwiZXZlbnQiLCJQTV9DT01QTEVURUQ6am9iOjM6TTgiXQ",
+                "hour": 4,
+                "type": "PM_COMPLETED",
+                "lineId": "L2",
+                "machineId": "M8",
+                "technicianId": "T2",
+                "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpwcmltYXJ5Iiwiam9iIiwiam9iOjM6TTgiXQ",
+                "incidentId": null
+              }
+            ],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 1,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 0,
+              "availability": 1,
+              "costs": {
+                "pm": 5,
+                "cm": 0,
+                "machineDowntime": 0,
+                "lineShutdown": 0,
+                "setup": 1,
+                "total": 6
+              }
+            }
+          }
+        ],
+        "windowMetrics": {
+          "hours": 4,
+          "pmStarts": 1,
+          "cmStarts": 1,
+          "lineShutdownHours": 0,
+          "machineDowntimeHours": 2,
+          "availability": 0.9791666666666667,
+          "costs": {
+            "pm": 5,
+            "cm": 7,
+            "machineDowntime": 4,
+            "lineShutdown": 0,
+            "setup": 2,
+            "total": 18
+          }
+        },
+        "observation": {
+          "hour": 4,
+          "stepSeconds": 3600,
+          "complete": false,
+          "remainingShiftHours": 4,
+          "machines": [
+            {
+              "id": "M1",
+              "lineId": "L1",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                4,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M2",
+              "lineId": "L1",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                5,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M3",
+              "lineId": "L1",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                6,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M4",
+              "lineId": "L1",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                7,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M5",
+              "lineId": "L1",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                8,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M6",
+              "lineId": "L1",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                9,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M7",
+              "lineId": "L2",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                10,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M8",
+              "lineId": "L2",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                11,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M9",
+              "lineId": "L2",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                12,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M10",
+              "lineId": "L2",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                13,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M11",
+              "lineId": "L2",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                14,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M12",
+              "lineId": "L2",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                15,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M13",
+              "lineId": "L3",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M14",
+              "lineId": "L3",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M15",
+              "lineId": "L3",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M16",
+              "lineId": "L3",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M17",
+              "lineId": "L3",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M18",
+              "lineId": "L3",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M19",
+              "lineId": "L4",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M20",
+              "lineId": "L4",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M21",
+              "lineId": "L4",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M22",
+              "lineId": "L4",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M23",
+              "lineId": "L4",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M24",
+              "lineId": "L4",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            }
+          ],
+          "lines": [
+            {
+              "id": "L1",
+              "unavailableMachines": 0,
+              "shutdown": false
+            },
+            {
+              "id": "L2",
+              "unavailableMachines": 0,
+              "shutdown": false
+            },
+            {
+              "id": "L3",
+              "unavailableMachines": 0,
+              "shutdown": false
+            },
+            {
+              "id": "L4",
+              "unavailableMachines": 0,
+              "shutdown": false
+            }
+          ],
+          "technicians": [
+            {
+              "id": "T1",
+              "onDuty": true,
+              "busyHours": 0
+            },
+            {
+              "id": "T2",
+              "onDuty": true,
+              "busyHours": 0
+            },
+            {
+              "id": "T3",
+              "onDuty": true,
+              "busyHours": 0
+            }
+          ],
+          "activeJobs": [],
+          "metrics": {
+            "hours": 4,
+            "pmStarts": 1,
+            "cmStarts": 1,
+            "lineShutdownHours": 0,
+            "machineDowntimeHours": 2,
+            "availability": 0.9791666666666667,
+            "costs": {
+              "pm": 5,
+              "cm": 7,
+              "machineDowntime": 4,
+              "lineShutdown": 0,
+              "setup": 2,
+              "total": 18
+            }
+          }
+        }
+      },
+      "baseline": {
+        "policy": "dynamic-priority",
+        "steps": [
+          {
+            "hour": 0,
+            "assignments": [],
+            "events": [
+              {
+                "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpiYXNlbGluZSIsImV2ZW50IiwiZmFpbHVyZToxOk0xIl0",
+                "hour": 1,
+                "type": "MACHINE_FAILED",
+                "lineId": "L1",
+                "machineId": "M1",
+                "technicianId": null,
+                "jobId": null,
+                "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpiYXNlbGluZSIsImluY2lkZW50IiwiZmFpbHVyZToxOk0xIl0"
+              }
+            ],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 2
+              }
+            }
+          },
+          {
+            "hour": 1,
+            "assignments": [],
+            "events": [],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 2
+              }
+            }
+          },
+          {
+            "hour": 2,
+            "assignments": [],
+            "events": [],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 2
+              }
+            }
+          },
+          {
+            "hour": 3,
+            "assignments": [],
+            "events": [],
+            "metrics": {
+              "hours": 1,
+              "pmStarts": 0,
+              "cmStarts": 0,
+              "lineShutdownHours": 0,
+              "machineDowntimeHours": 1,
+              "availability": 0.9583333333333334,
+              "costs": {
+                "pm": 0,
+                "cm": 0,
+                "machineDowntime": 2,
+                "lineShutdown": 0,
+                "setup": 0,
+                "total": 2
+              }
+            }
+          }
+        ],
+        "windowMetrics": {
+          "hours": 4,
+          "pmStarts": 0,
+          "cmStarts": 0,
+          "lineShutdownHours": 0,
+          "machineDowntimeHours": 4,
+          "availability": 0.9583333333333334,
+          "costs": {
+            "pm": 0,
+            "cm": 0,
+            "machineDowntime": 8,
+            "lineShutdown": 0,
+            "setup": 0,
+            "total": 8
+          }
+        },
+        "observation": {
+          "hour": 4,
+          "stepSeconds": 3600,
+          "complete": false,
+          "remainingShiftHours": 4,
+          "machines": [
+            {
+              "id": "M1",
+              "lineId": "L1",
+              "position": 1,
+              "ageHours": 4,
+              "status": "FAILED",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                4,
+                0.5
+              ],
+              "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDE6Y29tcGFyZTpiYXNlbGluZSIsImluY2lkZW50IiwiZmFpbHVyZToxOk0xIl0"
+            },
+            {
+              "id": "M2",
+              "lineId": "L1",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                5,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M3",
+              "lineId": "L1",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                6,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M4",
+              "lineId": "L1",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                7,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M5",
+              "lineId": "L1",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                8,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M6",
+              "lineId": "L1",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                9,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M7",
+              "lineId": "L2",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                10,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M8",
+              "lineId": "L2",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                11,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M9",
+              "lineId": "L2",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                12,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M10",
+              "lineId": "L2",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                13,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M11",
+              "lineId": "L2",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                14,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M12",
+              "lineId": "L2",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "AVAILABLE",
+              "sensor": [
+                15,
+                0.5
+              ],
+              "incidentId": null
+            },
+            {
+              "id": "M13",
+              "lineId": "L3",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M14",
+              "lineId": "L3",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M15",
+              "lineId": "L3",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M16",
+              "lineId": "L3",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M17",
+              "lineId": "L3",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M18",
+              "lineId": "L3",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M19",
+              "lineId": "L4",
+              "position": 1,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M20",
+              "lineId": "L4",
+              "position": 2,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M21",
+              "lineId": "L4",
+              "position": 3,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M22",
+              "lineId": "L4",
+              "position": 4,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M23",
+              "lineId": "L4",
+              "position": 5,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            },
+            {
+              "id": "M24",
+              "lineId": "L4",
+              "position": 6,
+              "ageHours": 4,
+              "status": "OPERATING",
+              "sensorStatus": "NOT_INSTRUMENTED",
+              "sensor": null,
+              "incidentId": null
+            }
+          ],
+          "lines": [
+            {
+              "id": "L1",
+              "unavailableMachines": 1,
+              "shutdown": false
+            },
+            {
+              "id": "L2",
+              "unavailableMachines": 0,
+              "shutdown": false
+            },
+            {
+              "id": "L3",
+              "unavailableMachines": 0,
+              "shutdown": false
+            },
+            {
+              "id": "L4",
+              "unavailableMachines": 0,
+              "shutdown": false
+            }
+          ],
+          "technicians": [
+            {
+              "id": "T1",
+              "onDuty": true,
+              "busyHours": 0
+            },
+            {
+              "id": "T2",
+              "onDuty": true,
+              "busyHours": 0
+            },
+            {
+              "id": "T3",
+              "onDuty": true,
+              "busyHours": 0
+            }
+          ],
+          "activeJobs": [],
+          "metrics": {
+            "hours": 4,
+            "pmStarts": 0,
+            "cmStarts": 0,
+            "lineShutdownHours": 0,
+            "machineDowntimeHours": 4,
+            "availability": 0.9583333333333334,
+            "costs": {
+              "pm": 0,
+              "cm": 0,
+              "machineDowntime": 8,
+              "lineShutdown": 0,
+              "setup": 0,
+              "total": 8
+            }
+          }
+        }
+      }
+    }
+  }
+}
