@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "sha": "49c87dcafd10d496e9b9a1e271dedc2efa77ba87",
+  "scope": "runtime-catalogue",
+  "status": "BLOCKED",
+  "releaseId": null,
+  "cases": [
+    {
+      "id": "stable-50:catalogue",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "OWNER_RUNTIME_CONFIGURATION_MISSING"
+    },
+    {
+      "id": "stable-50:owner-reference",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "RUNTIME_CATALOGUE_NOT_VERIFIED"
+    },
+    {
+      "id": "dropout-50:catalogue",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "OWNER_RUNTIME_CONFIGURATION_MISSING"
+    },
+    {
+      "id": "dropout-50:owner-reference",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "RUNTIME_CATALOGUE_NOT_VERIFIED"
+    }
+  ],
+  "dirty": false
+}

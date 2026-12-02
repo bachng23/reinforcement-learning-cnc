@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "sha": "49c87dcafd10d496e9b9a1e271dedc2efa77ba87",
+  "scope": "aims-staging",
+  "status": "BLOCKED",
+  "releaseId": null,
+  "cases": [
+    {
+      "id": "readiness",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "AIMS_STAGING_AND_RELEASE_CONFIGURATION_MISSING"
+    },
+    {
+      "id": "stable-50:approve-override-completion-reload-pagination",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "stable-50:compare-reference",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "SESSION_NOT_CREATED"
+    },
+    {
+      "id": "dropout-50:approve-override-completion-reload-pagination",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "dropout-50:compare-reference",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "SESSION_NOT_CREATED"
+    },
+    {
+      "id": "race-receipt-stale",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "what-if-first-action-and-source-preservation",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:duplicate-technician",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:duplicate-machine",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:skill",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:busy",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:shift",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:pm",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "constraint:wait",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "role-owner-scope",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "owner-runtime-restart",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "STAGING_NOT_READY"
+    },
+    {
+      "id": "source-audit-and-db-atomicity",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "BACKEND_READ_ONLY_DB_AUDIT_ADAPTER_REQUIRED"
+    },
+    {
+      "id": "runtime-timeout-and-release-unavailable",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "OWNER_CONTROLLED_FAULT_WINDOW_REQUIRED"
+    },
+    {
+      "id": "browser-operational-flow-2d-3d-webgl",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "FRONTEND_SC_MATCHPPO_UI_NOT_PUBLISHED"
+    },
+    {
+      "id": "browser-two-tabs-and-lost-response",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "FRONTEND_SC_MATCHPPO_UI_NOT_PUBLISHED"
+    },
+    {
+      "id": "legacy-jcst-joint-direct-links",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "INTEGRATED_FRONTEND_ROUTES_REQUIRED"
+    },
+    {
+      "id": "fresh-and-legacy-session-upgrade",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "BACKEND_SC_MATCHPPO_MIGRATION_NOT_PUBLISHED"
+    }
+  ],
+  "dirty": false
+}

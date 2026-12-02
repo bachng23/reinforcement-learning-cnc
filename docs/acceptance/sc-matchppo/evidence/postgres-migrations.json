@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "sha": "49c87dcafd10d496e9b9a1e271dedc2efa77ba87",
+  "scope": "postgres-migrations",
+  "status": "BLOCKED",
+  "releaseId": null,
+  "cases": [
+    {
+      "id": "fresh-and-populated-legacy-upgrade",
+      "status": "BLOCKED",
+      "assertions": 0,
+      "reason": "BACKEND_SC_MATCHPPO_MIGRATION_NOT_PUBLISHED"
+    }
+  ],
+  "dirty": false
+}
