@@ -1,7 +1,8 @@
 // Owner-operated, authenticated real runtime only. No fixture imports or fallback.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {report,Blocked} from '../../tests/sc-matchppo-acceptance/lib/evidence.mjs';
@@ -18,6 +19,10 @@ if(exportIndex>=0&&!exportDir)throw Error('Private export directory required');
 if(exportDir){
   const rel=path.relative(root,path.resolve(exportDir));
   if(!(rel==='..'||rel.startsWith(`..${path.sep}`)||path.isAbsolute(rel)))throw Error('Private traces must be exported outside the repository');
+  let ancestor=path.resolve(exportDir);
+  while(!existsSync(ancestor)&&path.dirname(ancestor)!==ancestor)ancestor=path.dirname(ancestor);
+  const inGit=spawnSync('git',['-C',ancestor,'rev-parse','--is-inside-work-tree'],{encoding:'utf8',windowsHide:true});
+  if(inGit.status===0&&inGit.stdout.trim()==='true')throw Error('Private traces must not be exported inside any Git worktree');
   mkdirSync(exportDir,{recursive:true});
 }
 let client,capabilities;
