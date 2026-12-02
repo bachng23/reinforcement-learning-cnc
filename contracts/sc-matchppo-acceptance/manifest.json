@@ -2,7 +2,7 @@
   "version": 1,
   "evidence": "SYNTHETIC_CONTRACT_ONLY_NOT_RUNTIME_OR_STAGING_ACCEPTANCE",
   "reasonCodeStatus": "skill_mismatch/technician_busy are provisional UI examples pending private validator evidence",
-  "producerSha": "873d16c3c0ed9f10b50812c6cb2b0b5ab7da8d9a",
+  "producerSha": "2b6d8b7c59490e5379340d1ae149b99e5cad2c33",
   "cases": [
     "new-session",
     "running",

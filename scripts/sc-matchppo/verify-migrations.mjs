@@ -17,10 +17,11 @@ await evidence.check('fresh-and-populated-legacy-upgrade',async()=>{
   // Explicitly replace inherited development configuration for all child processes.
   env.DATABASE_URL=env.TEST_DATABASE_URL;env.JWT_SECRET='sc-acceptance-test-only-secret-at-least-32-characters';env.OPERATIONS_FACTORY_ACCESS='{}';
   try {
-    for(const args of [['scripts/check-migration-paths.js'],['backend/tests/integration/run-integration-tests.js','--jcst-context']]) {
+    for(const args of [['scripts/check-migration-paths.js'],['backend/tests/integration/run-integration-tests.js','--jcst-context'],
+      ['backend/tests/integration/run-integration-tests.js','--sc-matchppo']]) {
       const child=spawnSync(process.execPath,args,{cwd:root,env,stdio:'inherit',windowsHide:true,timeout:300000});assert.equal(child.status,0);
     }
-    return 3;
+    return 4;
   } finally {
     const cleanup=spawnSync(process.execPath,['backend/tests/integration/run-integration-tests.js','--cleanup'],{cwd:root,env,stdio:'inherit',windowsHide:true,timeout:60000});assert.equal(cleanup.status,0);
   }

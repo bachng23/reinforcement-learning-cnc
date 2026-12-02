@@ -6,7 +6,7 @@ until the owner supplies the deployed release/trace and the partner API/UI exist
 
 Integration base: `frontend-redesign@f8ebf7cbbd78d31b944b168b4a37174893f68489`.
 Branch: `integration/sc-matchppo-acceptance`, PR target `frontend-redesign`.
-The exact producer M0 contract is pinned from Backend `873d16c3c0ed9f10b50812c6cb2b0b5ab7da8d9a`.
+The producer contract and fixtures are pinned to Backend PR #76 commit `2b6d8b7c59490e5379340d1ae149b99e5cad2c33`.
 Backend dependency: [PR76](https://github.com/bachng23/reinforcement-learning-cnc/pull/76).
 Frontend dependency: [official brief](../../tasks/2026-12-02-frontend-sg-matchppo.md);
 no SC-MatchPPO Frontend branch/PR was published when this handoff was prepared.

@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-const sha = '873d16c3c0ed9f10b50812c6cb2b0b5ab7da8d9a';
+const sha = '2b6d8b7c59490e5379340d1ae149b99e5cad2c33';
 const directory = 'contracts/sc-matchppo-acceptance';
 mkdirSync(directory, {recursive:true});
 const files = {

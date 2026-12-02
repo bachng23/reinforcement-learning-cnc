@@ -49,3 +49,7 @@ Those failed setup runs are not counted as passing evidence.
 
 M0 fixtures/checklist and executable partner tools are delivered. M1 product UI,
 M2 and M3 are **not complete**. This PR does not authorize a default-entry switch.
+
+## Review follow-up
+
+The current fixture pin is Backend PR #76 commit `2b6d8b7c59490e5379340d1ae149b99e5cad2c33`. The previous ledgers above remain historical. The public API and runtime restart now report separate scopes. The full release matrix still requires product UI, staging and controlled-fault evidence.

@@ -1,11 +1,11 @@
 {
   "baseSha": "f8ebf7cbbd78d31b944b168b4a37174893f68489",
-  "producerSha": "873d16c3c0ed9f10b50812c6cb2b0b5ab7da8d9a",
+  "producerSha": "2b6d8b7c59490e5379340d1ae149b99e5cad2c33",
   "evidence": "SYNTHETIC_CONTRACT_ONLY_NOT_RUNTIME_OR_STAGING_ACCEPTANCE",
   "files": {
     "openapi.json": {
       "source": "backend/docs/sc-matchppo.openapi.json",
-      "sha256": "a982852fccd147ffaf9146435b22afe4b64504e49d36ecfe08cb744af08a07b1"
+      "sha256": "a1b4a7c5b2fc534a7cfbf13be6156c236d5be848dff0a5bb2779afe51f8b9a6a"
     },
     "producer-examples.json": {
       "source": "backend/docs/sc-matchppo-examples.json",

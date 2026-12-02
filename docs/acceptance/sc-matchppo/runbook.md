@@ -83,8 +83,8 @@ completion joins, cached reload, coverage/null readings, pagination, race/replay
 denied matching constraints, Compare and What-if. No runtime service URL/token
 is accepted from browser payloads. It never imports fixture data.
 
-Constraint options supply real reason codes. Default aliases include skill,
-skill_mismatch, skill_incompatible; technician_busy, worker_busy, busy;
+Constraint options supply real reason codes. Default aliases include unqualified_skill,
+skill, skill_mismatch, skill_incompatible; technician_busy, worker_busy, busy;
 shift_overflow; pm_ineligible_age. If the private validator uses other codes,
 agree a verified mapping via SC_ACCEPTANCE_CONSTRAINT_REASON_MAP JSON. Do not
 accept arbitrary 4xx as enforcement. Missing options within 48 physical hours
@@ -100,8 +100,9 @@ then runs:
 node scripts/sc-matchppo/verify-aims.mjs --resume PATH_TO_PRIVATE_restart-resume.json
 ```
 
-The resumed case reads the unchanged cached session and advances the original
-stored snapshot exactly one hour. The harness does not restart remote services
+The resume command runs only readiness and the restart check. It reads the
+unchanged cached session and advances the original snapshot exactly one hour.
+Its evidence is written to the separate `aims-runtime-resume` scope. The harness does not restart remote services
 or execute arbitrary operator shell commands. Runtime/Release unavailability and
 timeouts need an owner-controlled fault window; these remain blocked until that
 adapter is agreed. Public source GET/events preservation is checked now; DB
@@ -122,8 +123,10 @@ base SHA, never a moving main ref. Then:
 node scripts/sc-matchppo/verify-migrations.mjs
 ```
 
-This reuses migration history/fresh/upgrade checks plus populated JCST-context
-regression. It requires SC-specific migration presence before making any claim.
+This runs migration history/fresh/upgrade checks, the populated JCST-context
+regression and the SC-MatchPPO PostgreSQL suite, including the populated upgrade
+from the SC integration base. Set `JCST_PYTHON` if Python is installed outside
+`ai_services/.venv`.
 Cleanup uses the owned schema journal, including the existing `--cleanup` helper.
 SC-specific DB actor/audit assertions still require Backend's table adapter.
 
@@ -131,9 +134,10 @@ SC-specific DB actor/audit assertions still require Backend's table adapter.
 
 Exit 0 means all assertions in that scope passed, 1 means failure, 2 means blocked
 prerequisites. Each check records a scope and actual SHA. No assertions means no
-PASS. The public driver can finish BLOCKED even after some checks pass; inspect
-the per-case ledger. A red CI check is not cured by calling blocked enforcement
-passed. Existing Contracts, Operations and Research gates stay intact.
+PASS. The public API driver reports its own scope and can finish BLOCKED when
+inputs for one of its cases are missing. Use the mandatory matrix to review the
+separate browser, restart, controlled-fault, DB audit and migration evidence
+before granting default rollout. Existing CI gates stay intact.
 
 Match releaseId, preset, seed and window exactly. Machine/technician IDs,
 assignments, duration, event ID/order/hour and integer counts match exactly.
