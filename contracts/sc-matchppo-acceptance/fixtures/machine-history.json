@@ -1,0 +1,123 @@
+{
+  "kind": "response",
+  "schema": "MachineHistory",
+  "status": 200,
+  "payload": {
+    "success": true,
+    "data": {
+      "sessionId": "10000000-0000-4000-8000-000000000001",
+      "revision": 8,
+      "hour": 4,
+      "stepSeconds": 3600,
+      "items": [
+        {
+          "hour": 0,
+          "machine": {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 0,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              0,
+              0.5
+            ],
+            "incidentId": null
+          },
+          "activeJobs": [],
+          "eventIds": []
+        },
+        {
+          "hour": 1,
+          "machine": {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 1,
+            "status": "FAILED",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              1,
+              0.5
+            ],
+            "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd"
+          },
+          "activeJobs": [],
+          "eventIds": [
+            "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsImZhaWx1cmU6MTpNMSJd",
+            "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIkNNX1NUQVJURUQ6am9iOjE6TTEiXQ"
+          ]
+        },
+        {
+          "hour": 2,
+          "machine": {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 2,
+            "status": "IN_SERVICE",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              2,
+              0.5
+            ],
+            "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd"
+          },
+          "activeJobs": [
+            {
+              "technicianId": "T1",
+              "machineId": "M1",
+              "kind": "CM",
+              "durationHours": 2,
+              "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MTpNMSJd",
+              "startHour": 1,
+              "endHour": 3,
+              "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd"
+            }
+          ],
+          "eventIds": []
+        },
+        {
+          "hour": 3,
+          "machine": {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 3,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              3,
+              0.5
+            ],
+            "incidentId": null
+          },
+          "activeJobs": [],
+          "eventIds": [
+            "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIkNNX0NPTVBMRVRFRDpqb2I6MTpNMSJd"
+          ]
+        },
+        {
+          "hour": 4,
+          "machine": {
+            "id": "M1",
+            "lineId": "L1",
+            "position": 1,
+            "ageHours": 4,
+            "status": "OPERATING",
+            "sensorStatus": "AVAILABLE",
+            "sensor": [
+              4,
+              0.5
+            ],
+            "incidentId": null
+          },
+          "activeJobs": [],
+          "eventIds": []
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+}

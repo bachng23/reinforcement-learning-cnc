@@ -119,6 +119,8 @@ with a heuristic. These files are local artifacts, not committed weights.
 
 The bounded `autoplay` API remains available for batch clients, but the live web
 playback uses one `advance` command per interval so each state can be observed.
+See [factory monitoring](factory-monitoring.md) and [demo scenarios guide](demo-scenarios-guide.md)
+for the revision-scoped observation APIs and bounded scenario verification harness.
 
 All times are simulator ticks. The dispatch connections show assignments, not
 physical travel times. Unavailable machine-ticks include both service and
@@ -165,7 +167,7 @@ npm --prefix backend test -- --runInBand
 npm --prefix backend run test:integration
 ```
 
-Direct Computer Use verified session creation, automatic incident detection,
+Historical baseline verification (before the factory-monitoring changes): Computer Use verified session creation, automatic incident detection,
 manual dispatch, service completion, reload persistence and the live comparison.
 Historical screenshots are in `docs/design/screenshots/simulator-*.png`.
 
@@ -178,12 +180,14 @@ incident history without resuming. Current screenshots:
 `live-machine-incident.png` and `live-simulator-notifications.png`.
 
 
-## Inspect a machine
+## Inspect a machine or incident
 
-Click the M1/M2/M3 machine name in the factory cards (also available in the
-comparison fleets). The dialog shows illustrative machine type, production
-line/sequence, assigned demo batch, product and factory position. These labels
-are scenario context and do not enter the learned policy or change physics.
-Component condition/age, technician commitments, compatible service durations
-and recent physical events are read from the current simulator lane. Escape or
-Close dismisses the dialog and restores focus to its trigger.
+Click a map machine or a persistent incident notification. The dialog reads the
+machine profile and incident evidence from the authorized session at an exact
+revision. It shows context origin/version, nullable batch metadata, current
+components/commitments and API service history. Historical incident ticks remain
+unchanged while machine state describes the current boundary. A resolved incident
+does not imply that every machine/component is healthy. Escape closes, restores
+focus and releases background scroll. Revision conflict, permission failure,
+unavailable service and missing context have explicit states; no fixture profile
+is substituted. Requesting a policy/step is a separate explicit command.

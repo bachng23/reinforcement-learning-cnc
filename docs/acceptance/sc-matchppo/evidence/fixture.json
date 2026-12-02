@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sha": "49c87dcafd10d496e9b9a1e271dedc2efa77ba87",
+  "scope": "fixture",
+  "status": "PASSED",
+  "releaseId": null,
+  "cases": [
+    {
+      "id": "deterministic-fixture-generation",
+      "status": "PASSED",
+      "assertions": 1
+    },
+    {
+      "id": "schema-trace-evidence-unit-tests",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "id": "fixture-http-and-viewer-desktop-mobile",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "id": "owned-fixture-server-cleanup",
+      "status": "PASSED",
+      "assertions": 3
+    }
+  ],
+  "dirty": false,
+  "cleanup": {
+    "port": 65273,
+    "status": "CLOSED",
+    "database": "NOT_USED"
+  }
+}

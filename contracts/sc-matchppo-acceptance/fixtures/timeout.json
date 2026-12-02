@@ -1,0 +1,12 @@
+{
+  "kind": "error",
+  "status": 504,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "SC_MATCHPPO_TIMEOUT",
+      "message": "Synthetic acceptance example"
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}

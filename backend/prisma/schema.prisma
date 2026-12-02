@@ -455,6 +455,10 @@ model StepResult {
 model User {
   demoSnapshots DemoSnapshot[]
   demoWriteReceipts DemoWriteReceipt[]
+  scMatchPpoSessions ScMatchPpoSession[]
+  scMatchPpoReceipts ScMatchPpoReceipt[]
+  scMatchPpoDecisions ScMatchPpoDecision[]
+  scMatchPpoAnalyses ScMatchPpoAnalysis[]
   demoSessions DemoSession[]
   researchCampaigns ResearchCampaign[]
   researchJobs ResearchJob[]
@@ -1005,6 +1009,7 @@ model ResearchReview {
 }
 
 model DemoSession {
+  contextJson Json? @map("context_json") @db.JsonB
   id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   ownerId String @map("owner_id") @db.Uuid
   requestKey String @map("request_key")
@@ -1057,4 +1062,103 @@ model DemoWriteReceipt {
   actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   @@unique([actorId, key])
   @@map("demo_write_receipts")
+}
+
+model ScMatchPpoSession {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerId String @map("owner_id") @db.Uuid
+  revision Int @default(0)
+  status String @default("RUNNING")
+  hour Int @default(0)
+  preset String
+  seed BigInt
+  reviewMode String @map("review_mode")
+  releaseId String @map("release_id") @db.VarChar(128)
+  snapshotRef String @map("snapshot_ref") @db.Char(64)
+  observationJson Json @map("observation_json") @db.JsonB
+  proposalJson Json? @map("proposal_json") @db.JsonB
+  eventSequence Int @default(0) @map("event_sequence")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  observations ScMatchPpoObservation[]
+  events ScMatchPpoEvent[]
+  decisions ScMatchPpoDecision[]
+  analyses ScMatchPpoAnalysis[]
+  receipts ScMatchPpoReceipt[]
+  @@index([ownerId, createdAt(sort: Desc), id(sort: Desc)], map: "sc_matchppo_sessions_owner_idx")
+  @@map("sc_matchppo_sessions")
+}
+
+model ScMatchPpoObservation {
+  sessionId String @map("session_id") @db.Uuid
+  hour Int
+  payloadJson Json @map("payload_json") @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  session ScMatchPpoSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([sessionId, hour])
+  @@map("sc_matchppo_observations")
+}
+
+model ScMatchPpoEvent {
+  sessionId String @map("session_id") @db.Uuid
+  sequence Int
+  eventId String @map("event_id") @db.VarChar(1024)
+  hour Int
+  machineId String? @map("machine_id") @db.VarChar(3)
+  type String @db.VarChar(32)
+  payloadJson Json @map("payload_json") @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  session ScMatchPpoSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([sessionId, sequence])
+  @@unique([sessionId, eventId])
+  @@index([sessionId, machineId, sequence], map: "sc_matchppo_events_machine_idx")
+  @@index([sessionId, type, sequence], map: "sc_matchppo_events_type_idx")
+  @@map("sc_matchppo_events")
+}
+
+model ScMatchPpoDecision {
+  sessionId String @map("session_id") @db.Uuid
+  revision Int
+  hour Int
+  actorId String @map("actor_id") @db.Uuid
+  source String
+  proposalId String @map("proposal_id") @db.VarChar(512)
+  proposedJson Json @map("proposed_json") @db.JsonB
+  selectedJson Json @map("selected_json") @db.JsonB
+  reason String? @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  session ScMatchPpoSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([sessionId, revision])
+  @@map("sc_matchppo_decisions")
+}
+
+model ScMatchPpoAnalysis {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId String @map("session_id") @db.Uuid
+  actorId String @map("actor_id") @db.Uuid
+  sourceRevision Int @map("source_revision")
+  kind String
+  payloadJson Json @map("payload_json") @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  session ScMatchPpoSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@index([sessionId, createdAt(sort: Desc)], map: "sc_matchppo_analyses_session_idx")
+  @@map("sc_matchppo_analyses")
+}
+
+model ScMatchPpoReceipt {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId String @map("actor_id") @db.Uuid
+  sessionId String @map("session_id") @db.Uuid
+  key String @map("idempotency_key") @db.VarChar(128)
+  requestHash String @map("request_hash") @db.Char(64)
+  responseStatus Int @map("response_status")
+  responseJson Json @map("response_json") @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  session ScMatchPpoSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@unique([actorId, key])
+  @@map("sc_matchppo_receipts")
 }

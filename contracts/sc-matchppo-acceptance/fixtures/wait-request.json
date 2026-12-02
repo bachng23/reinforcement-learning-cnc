@@ -1,0 +1,11 @@
+{
+  "kind": "request",
+  "schema": "Command",
+  "payload": {
+    "command": "override",
+    "expectedRevision": 3,
+    "proposalId": "scp1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCIxNDlkNjM4MzIzNjY4ZTg0OGIwYjgzZGUxZjA3MjZiMjQ4MzEwODk2MDBkNzUwMTZkNzRkMjgxNzc5MGQwYjEwIl0",
+    "assignments": [],
+    "reason": "Wait for the next hour"
+  }
+}

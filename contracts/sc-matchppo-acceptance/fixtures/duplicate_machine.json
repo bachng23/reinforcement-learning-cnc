@@ -1,0 +1,17 @@
+{
+  "kind": "error",
+  "status": 422,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "INVALID_ASSIGNMENTS",
+      "message": "Synthetic acceptance example",
+      "details": {
+        "violations": {
+          "duplicate_machine": 1
+        }
+      }
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}
