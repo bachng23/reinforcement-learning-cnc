@@ -17,3 +17,4 @@ export interface SCPage<T> {sessionId: string; revision: number; hour: number; s
 export interface SCMachineHistory {hour: number; machine: SCMachine; activeJobs: SCJob[]; eventIds: string[]}
 export interface SCAnalysis {analysisId: string; sessionId: string; sourceRevision: number; sourceHour: number; kind: 'COMPARE'|'WHAT_IF'; preset: SCPreset; seed: number; releaseId: string; requestedHours: number; startHour: number; endHour: number; costUnit: 'SIMULATION_COST_UNITS'; primary: SCLane; baseline: SCLane}
 export interface SCLane {policy: SCPolicy; steps: {hour: number; assignments: SCAssignment[]; events: Omit<SCEvent,'sequence'>[]; metrics: SCMetrics}[]; windowMetrics: SCMetrics; observation: SCObservation}
+export interface SCError {success: false; requestId: string; error: {code: string; message: string; details?: {runtimeCode?: string; violations?: Record<string,number>} | {path: string; code: string; message: string}[]}}

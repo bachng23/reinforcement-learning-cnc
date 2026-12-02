@@ -102,3 +102,56 @@ configuration is present locally at task start. Fixture tests establish API/DB
 safety, not checkpoint parity or physical-engine acceptance. Use the staging
 smoke harness for create/REVIEW/approve/override, PM/CM completion, reload after
 runtime restart and Compare/What-if. Record actual release and SHA before M3.
+
+## Reproduce and cut over
+
+* `npm ci && npm run prisma:generate`
+* Dedicated test DB: set TEST_DATABASE_URL, then `npm run test:sc-matchppo`.
+  Alternatively `node tests/helpers/run-sc-matchppo-local.js` starts/stops an
+  isolated PostgreSQL18 loopback cluster and drops only its owned schemas.
+* Contract: `node scripts/export-sc-matchppo-contract.js --check` and
+  `node scripts/export-sc-matchppo-examples.js --check`.
+* Fresh deployment: `npx prisma migrate deploy`, then configure the server-only
+  origin/token and optional release admission pin. No fixture fallback in service.
+* Verify capabilities with an authenticated engineer, create a MANUAL session,
+  advance to REVIEW, use its public proposalId to approve/override, then GET the
+  same session and event/history URLs. Use OpenAPI examples to generate types.
+
+Staging: export AIMS_API_URL as the Express origin and AIMS_ACCESS_TOKEN for a
+test engineer account. Run `npm run sc-matchppo:smoke -- --preset dropout-50
+--hours 96 --out artifacts/sc-dropout-staging.json`. Run stable-50 independently.
+To exercise owner-managed restart, first use `--before-restart --out
+artifacts/sc-restart-before.json`. Ask the owner to restart the runtime while
+retaining its SQLite store and release, then run `--resume
+artifacts/sc-restart-before.json --hours 96 --out artifacts/sc-restart-after.json`.
+The harness never restarts services or exports credentials/snapshotRef. A missing
+staging account/origin is a blocked check (exit 2), not a successful test.
+
+Record receipt/race/rollback integration output, exact head SHA, actual release,
+both preset reports, restart result and Flex parity/E2E before default admission.
+The frontend entrypoint remains unchanged until that acceptance is explicit.
+
+Authenticated API sequence (PowerShell; token comes from the existing login flow):
+
+```powershell
+$api = 'http://localhost:3001/api/v1/research/sc-matchppo'
+$headers = @{ Authorization = "Bearer $env:AIMS_ACCESS_TOKEN"; 'Idempotency-Key' = [guid]::NewGuid().ToString() }
+$session = (Invoke-RestMethod "$api/sessions" -Method Post -Headers $headers -ContentType 'application/json' -Body '{"preset":"stable-50","reviewMode":"MANUAL"}').data
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$body = @{command='advance';expectedRevision=$session.revision} | ConvertTo-Json
+$review = (Invoke-RestMethod "$api/sessions/$($session.sessionId)/commands" -Method Post -Headers $headers -ContentType 'application/json' -Body $body).data
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$body = @{command='approve';expectedRevision=$review.revision;proposalId=$review.pendingProposal.proposalId;reason='Reviewed assignment'} | ConvertTo-Json
+Invoke-RestMethod "$api/sessions/$($session.sessionId)/commands" -Method Post -Headers $headers -ContentType 'application/json' -Body $body
+Invoke-RestMethod "$api/sessions/$($session.sessionId)/events?limit=20" -Headers $headers
+Invoke-RestMethod "$api/sessions/$($session.sessionId)/machines/M1/history?limit=24" -Headers $headers
+```
+
+Use the actual Express port for the deployment. Preserve the same key and exact
+body when retrying a lost response; generate a new key for each new operation.
+
+Rollback: stop new SC writes, roll back app code, keep additive SC tables/history/
+receipts and runtime snapshot storage. Do not edit/drop old migrations or rewrite
+legacy payloads. Do not point existing sessions at a replacement release or token
+scope that cannot open their refs. Keep the old runtime available until affected
+sessions can resume, or show a clear pinned-release unavailable state.

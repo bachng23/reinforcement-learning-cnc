@@ -16,6 +16,10 @@ const analysis = z.object({ analysisId: z.string().uuid(), sessionId: z.string()
   costUnit: z.literal('SIMULATION_COST_UNITS'), primary: publicLane, baseline: publicLane });
 const page = item => z.object({ sessionId: z.string().uuid(), revision: c.int, hour: c.hour, stepSeconds: z.literal(3600), items: z.array(item), nextCursor: z.string().nullable() });
 const types = { Session: session, Observation: observation, Proposal: proposal, Metrics: c.metrics, Event: event.extend({ sequence: c.int }),
+  ErrorEnvelope: z.object({ success: z.literal(false), error: z.object({ code: z.string(), message: z.string(), details: z.union([
+    z.object({ runtimeCode: z.string().optional(), violations: z.record(z.string(), z.number().int().nonnegative()).optional() }).strict(),
+    z.array(z.object({ path: z.string(), code: z.string(), message: z.string() })),
+  ]).optional() }), requestId: z.string() }),
   Analysis: analysis, CreateSession: c.createRequest, Command: c.commandRequest, Compare: c.compareRequest, WhatIf: c.whatIfRequest,
   EventPage: page(event.extend({ sequence: c.int })), MachineHistory: page(z.object({ hour: c.hour, machine: c.machine.extend({ incidentId: nullableId }), activeJobs: z.array(job), eventIds: z.array(id) })),
   Capabilities: c.capabilities.extend({ available: z.boolean(), releaseId: c.releaseId.nullable(), reason: z.object({ code: z.string() }).optional() }) };
@@ -41,8 +45,12 @@ const doc = { openapi: '3.1.0', info: { title: 'AIMS SC-MatchPPO API', version: 
       Cursor: { in: 'query', name: 'cursor', schema: { type: 'string', maxLength: 2048 }, description: 'Opaque HMAC; actor/role/session/filter/sort/watermark bound. Reject malformed or wrong-scope cursor. New walk without cursor sees new commits.' },
       EventLimit: { in: 'query', name: 'limit', schema: { type: 'integer', minimum: 1, maximum: 100, default: 50 } }, HistoryLimit: { in: 'query', name: 'limit', schema: { type: 'integer', minimum: 1, maximum: 97, default: 24 } },
       MachineFilter: { in: 'query', name: 'machineId', schema: { type: 'string', pattern: '^M([1-9]|1[0-9]|2[0-4])$' } }, EventType: { in: 'query', name: 'type', schema: { type: 'string', enum: c.eventTypes } } },
-    responses: { Error: { description: 'Existing research envelope with error.code/message/details and requestId. 400 VALIDATION_ERROR/SC_MATCHPPO_CURSOR_INVALID; 401 inactive or invalid user; 403 role; 404 SC_MATCHPPO_SESSION_NOT_FOUND; 409 SC_MATCHPPO_STALE/SC_MATCHPPO_KEY_CONFLICT/SC_MATCHPPO_REVIEW_REQUIRED/SC_MATCHPPO_NOT_REVIEWING/PROPOSAL_MISMATCH/SIMULATION_COMPLETE; 422 INVALID_ASSIGNMENTS with numeric violations; 502 SC_MATCHPPO_INVALID_RESPONSE; 503 runtime/auth/config/release unavailable; 504 SC_MATCHPPO_TIMEOUT. Unknown/repeated query and extra body fields rejected. No-store on every response.' } } } };
+    responses: { Error: { description: 'Existing research envelope with error.code/message/details and requestId. 400 VALIDATION_ERROR/SC_MATCHPPO_CURSOR_INVALID; 401 inactive or invalid user; 403 role; 404 SC_MATCHPPO_SESSION_NOT_FOUND; 409 SC_MATCHPPO_STALE/SC_MATCHPPO_KEY_CONFLICT/SC_MATCHPPO_REVIEW_REQUIRED/SC_MATCHPPO_NOT_REVIEWING/PROPOSAL_MISMATCH/SIMULATION_COMPLETE; 422 INVALID_ASSIGNMENTS with numeric violations; 502 SC_MATCHPPO_INVALID_RESPONSE; 503 runtime/auth/config/release unavailable; 504 SC_MATCHPPO_TIMEOUT. Unknown/repeated query and extra body fields rejected. No-store on every response.',
+      headers: { 'Cache-Control': { schema: { const: 'no-store' } }, 'X-Request-Id': { schema: { type: 'string' } } },
+      content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } } } } };
 const target = path.resolve(__dirname, '../docs/sc-matchppo.openapi.json'), text = JSON.stringify(doc, null, 2) + '\n';
-if (process.argv.includes('--check')) { if (fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== text) throw Error('SC-MatchPPO contract needs regeneration'); }
-else fs.writeFileSync(target, text);
+if (require.main === module) {
+  if (process.argv.includes('--check')) { if (fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== text) throw Error('SC-MatchPPO contract needs regeneration'); }
+  else fs.writeFileSync(target, text);
+}
 module.exports = { types, doc };

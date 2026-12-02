@@ -1045,8 +1045,8 @@
                         },
                         "durationHours": {
                           "type": "integer",
-                          "minimum": 1,
-                          "maximum": 4
+                          "minimum": 0,
+                          "maximum": 2147483647
                         },
                         "allowed": {
                           "type": "boolean"
@@ -1524,8 +1524,8 @@
                 },
                 "durationHours": {
                   "type": "integer",
-                  "minimum": 1,
-                  "maximum": 4
+                  "minimum": 0,
+                  "maximum": 2147483647
                 },
                 "allowed": {
                   "type": "boolean"
@@ -1750,6 +1750,87 @@
           "jobId",
           "incidentId",
           "sequence"
+        ],
+        "additionalProperties": false
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "runtimeCode": {
+                        "type": "string"
+                      },
+                      "violations": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "error",
+          "requestId"
         ],
         "additionalProperties": false
       },
@@ -3971,7 +4052,26 @@
     },
     "responses": {
       "Error": {
-        "description": "Existing research envelope with error.code/message/details and requestId. 400 VALIDATION_ERROR/SC_MATCHPPO_CURSOR_INVALID; 401 inactive or invalid user; 403 role; 404 SC_MATCHPPO_SESSION_NOT_FOUND; 409 SC_MATCHPPO_STALE/SC_MATCHPPO_KEY_CONFLICT/SC_MATCHPPO_REVIEW_REQUIRED/SC_MATCHPPO_NOT_REVIEWING/PROPOSAL_MISMATCH/SIMULATION_COMPLETE; 422 INVALID_ASSIGNMENTS with numeric violations; 502 SC_MATCHPPO_INVALID_RESPONSE; 503 runtime/auth/config/release unavailable; 504 SC_MATCHPPO_TIMEOUT. Unknown/repeated query and extra body fields rejected. No-store on every response."
+        "description": "Existing research envelope with error.code/message/details and requestId. 400 VALIDATION_ERROR/SC_MATCHPPO_CURSOR_INVALID; 401 inactive or invalid user; 403 role; 404 SC_MATCHPPO_SESSION_NOT_FOUND; 409 SC_MATCHPPO_STALE/SC_MATCHPPO_KEY_CONFLICT/SC_MATCHPPO_REVIEW_REQUIRED/SC_MATCHPPO_NOT_REVIEWING/PROPOSAL_MISMATCH/SIMULATION_COMPLETE; 422 INVALID_ASSIGNMENTS with numeric violations; 502 SC_MATCHPPO_INVALID_RESPONSE; 503 runtime/auth/config/release unavailable; 504 SC_MATCHPPO_TIMEOUT. Unknown/repeated query and extra body fields rejected. No-store on every response.",
+        "headers": {
+          "Cache-Control": {
+            "schema": {
+              "const": "no-store"
+            }
+          },
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorEnvelope"
+            }
+          }
+        }
       }
     }
   }

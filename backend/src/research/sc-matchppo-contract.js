@@ -9,7 +9,7 @@ const machineId = z.string().regex(/^M([1-9]|1[0-9]|2[0-4])$/);
 const technicianId = z.string().regex(/^T[1-3]$/);
 const lineId = z.string().regex(/^L[1-4]$/);
 const releaseId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/);
-const rawId = z.string().min(1).max(256);
+const rawId = z.string().regex(/^[A-Za-z0-9._:-]{1,256}$/);
 const scenario = z.object({ preset: z.enum(['stable-50', 'dropout-50']), seed: z.number().int().min(0).max(4294967295) });
 const costs = z.object({ pm: money, cm: money, machineDowntime: money, lineShutdown: money, setup: money, total: money });
 const metrics = z.object({ hours: hour, pmStarts: int, cmStarts: int, lineShutdownHours: int, machineDowntimeHours: int,
@@ -30,7 +30,9 @@ const observation = z.object({ hour, stepSeconds: z.literal(3600), complete: z.b
   activeJobs: z.array(job).max(3), metrics });
 const snapshot = z.object({ releaseId, snapshotRef: ref, scenario, observation, lastHour: step.nullable() });
 const proposal = z.object({ releaseId, snapshotRef: ref, proposalId: ref, hour, assignments: z.array(assignment).max(3),
-  options: z.array(assignment.extend({ allowed: z.boolean(), reasons: z.array(z.string().regex(/^[a-z_]{1,64}$/)).max(32) })).length(72) });
+  // Blocked options may exceed the four-hour shift or carry a zero sentinel.
+  // Keep their runtime duration visible; only committed assignments are <=4h.
+  options: z.array(assignment.extend({ durationHours: int, allowed: z.boolean(), reasons: z.array(z.string().regex(/^[a-z_]{1,64}$/)).max(32) })).length(72) });
 const lane = z.object({ policy: z.enum(['sc-matchppo', 'dynamic-priority']), steps: z.array(step).max(96), windowMetrics: metrics, observation });
 const comparison = z.object({ releaseId, scenario, startHour: hour, endHour: hour, primary: lane, baseline: lane });
 const capabilities = z.object({ name: z.literal('SC-MatchPPO'), releaseId, stepSeconds: z.literal(3600), hours: z.literal(96),
@@ -76,6 +78,13 @@ function validateSnapshot(raw, expected, targetHour) {
   if (expected && (!equal(s.scenario, { preset: expected.preset, seed: Number(expected.seed) }) || s.releaseId !== expected.releaseId)) throw invalid();
   if (s.observation.hour !== targetHour || (targetHour === 0 ? s.lastHour !== null : s.lastHour?.hour !== targetHour - 1)) throw invalid();
   validateObservation(s.observation, s.scenario);
+  if (expected?.observationJson) {
+    for (const old of expected.observationJson.machines) {
+      const next = s.observation.machines.find(m => m.id === old.id);
+      const dropout = s.scenario.preset === 'dropout-50' && targetHour === 48 && old.sensorStatus === 'AVAILABLE';
+      if (dropout ? !['AVAILABLE','DROPOUT'].includes(next.sensorStatus) : next.sensorStatus !== old.sensorStatus) throw invalid();
+    }
+  }
   if (s.lastHour) { validateMetrics(s.lastHour.metrics, 1); for (const e of s.lastHour.events) if (e.hour < targetHour - 1 || e.hour > targetHour) throw invalid(); }
   return s;
 }
