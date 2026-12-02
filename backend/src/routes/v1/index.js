@@ -8,6 +8,7 @@ const userRoute = require('./user.route');
 
 const router = express.Router();
 
+router.use('/research/sc-matchppo', require('../../research/sc-matchppo-routes'));
 router.use('/research', require('../../research/routes'));
 
 router.use('/auth', authRoute);

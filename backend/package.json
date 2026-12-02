@@ -11,6 +11,8 @@
     "worker:dev": "nodemon src/worker/index.js",
     "test": "jest",
     "test:integration": "node tests/integration/run-integration-tests.js",
+    "test:sc-matchppo": "node tests/integration/run-integration-tests.js --sc-matchppo",
+    "sc-matchppo:smoke": "node scripts/smoke-sc-matchppo-aims.js",
     "prisma:generate": "npx prisma generate",
     "prisma:migrate": "npx prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",

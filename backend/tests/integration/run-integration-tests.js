@@ -108,7 +108,8 @@ const main = () => {
     } else testStatus = run(
       process.execPath,
       [jestCli, '--config', 'jest.integration.config.js', '--runInBand',
-        ...(process.argv.includes('--jcst-context') ? ['--runTestsByPath', 'tests/integration/jcst-context.postgres.test.js', 'tests/integration/jcst-context-upgrade.postgres.test.js'] : [])],
+        ...(process.argv.includes('--jcst-context') ? ['--runTestsByPath', 'tests/integration/jcst-context.postgres.test.js', 'tests/integration/jcst-context-upgrade.postgres.test.js'] : []),
+        ...(process.argv.includes('--sc-matchppo') ? ['--runTestsByPath', 'tests/integration/sc-matchppo.postgres.test.js', 'tests/integration/sc-matchppo-upgrade.postgres.test.js'] : [])],
       { env: testEnv },
     );
   } finally {
