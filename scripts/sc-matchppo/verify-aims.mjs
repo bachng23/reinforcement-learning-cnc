@@ -25,7 +25,9 @@ async function request(route,body,{auth=engineer,key=randomUUID(),status}={}) {
   abort.signal.throwIfAborted();assert.ok(++count<=1500,'Bounded request budget exceeded');
   const response=await fetch(new URL(prefix+route,origin),{method:body===undefined?'GET':'POST',headers:{...auth,Accept:'application/json','Content-Type':'application/json','Idempotency-Key':key},
     ...(body===undefined?{}:{body:JSON.stringify(body)}),redirect:'error',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(120000)])});
-  const payload=await response.json();
+  let payload;
+  try {payload=await response.json();}
+  catch {if(route==='/capabilities'&&response.status===404)payload={success:false,error:{code:'ENDPOINT_NOT_FOUND'}};else throw Error('NON_JSON_PUBLIC_RESPONSE');}
   assert.ok(!JSON.stringify(payload).includes('snapshotRef'),'Private runtime reference leaked');
   if(status!==undefined)assert.equal(response.status,status);
   return {status:response.status,payload};
@@ -83,6 +85,7 @@ try {
         assert.equal(source.releaseId,evidence.data.releaseId);assert.equal(source.observation.hour,source.hour);assert.equal(source.stepSeconds,3600);
         assert.equal(source.observation.machines.filter(m=>m.sensorStatus==='AVAILABLE').length,preset==='dropout-50'&&source.hour>=48?4:12);
         for(const machine of source.observation.machines)assert.equal(machine.sensor===null,machine.sensorStatus!=='AVAILABLE');
+        if(source.status==='REVIEW'){assert.ok(source.pendingProposal);assert.equal(source.pendingProposal.hour,source.hour);}else assert.equal(source.pendingProposal,null);
         assert.deepEqual(await read(source.sessionId),source);
       }
       assert.equal(source.status,'COMPLETE');assert.equal(source.hour,96);assert.ok(approved&&overridden);
@@ -202,7 +205,7 @@ try {
   await evidence.check('role-owner-scope',async()=>{
     if(!ready)throw new Blocked('STAGING_NOT_READY');
     const viewer=await login('VIEWER'),s=await create('stable-50');
-    await request(`/sessions/${s.sessionId}`,undefined,{auth:viewer,status:404});
+    const hidden=await request(`/sessions/${s.sessionId}`,undefined,{auth:viewer,status:404});assert.equal(hidden.payload.error.code,'SC_MATCHPPO_SESSION_NOT_FOUND');
     await request(`/sessions/${s.sessionId}/commands`,{command:'advance',expectedRevision:s.revision},{auth:viewer,status:403});
     await request(`/sessions/${s.sessionId}`,undefined,{auth:{},status:401});
     return 3;
