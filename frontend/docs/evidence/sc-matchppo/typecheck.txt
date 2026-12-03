@@ -1,0 +1,6 @@
+Source SHA: 4b272632815347600990f22d03c62636cf19abb7
+Command: npm run typecheck
+
+
+> cnc-research-console@0.1.0 typecheck
+> tsc --noEmit

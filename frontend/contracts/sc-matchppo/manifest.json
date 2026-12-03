@@ -1,0 +1,9 @@
+{
+  "baseSha": "f8ebf7cbbd78d31b944b168b4a37174893f68489",
+  "producerSha": "691f46c0808bdaf2c7ecd6ac9dcf21ab52c82953",
+  "compatibleProducerHead": "2b6d8b7c59490e5379340d1ae149b99e5cad2c33",
+  "producerBranch": "backend/sc-matchppo-integration",
+  "apiVersion": "1.0.0",
+  "publicNamespace": "/api/v1/research/sc-matchppo",
+  "evidence": "SYNTHETIC_PUBLIC_PROTOCOL_FIXTURE_NOT_CHECKPOINT_OR_PARITY_EVIDENCE"
+}

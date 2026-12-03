@@ -1,0 +1,68 @@
+Source SHA: 4b272632815347600990f22d03c62636cf19abb7
+Command: npm run build
+
+
+> cnc-research-console@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.24
+
+   Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 12.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/33) ...
+   Generating static pages (8/33)
+   Generating static pages (16/33)
+   Generating static pages (24/33)
+ ✓ Generating static pages (33/33)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      141 B         103 kB
+├ ○ /_not-found                            141 B         103 kB
+├ ○ /admin                               5.91 kB         125 kB
+├ ƒ /agents                                179 B         134 kB
+├ ƒ /api/health                            141 B         103 kB
+├ ƒ /decisions                             186 B         157 kB
+├ ƒ /dispatch-simulator                    136 B         138 kB
+├ ƒ /episodes/[episodeId]                8.76 kB         139 kB
+├ ○ /experiments                         3.76 kB         134 kB
+├ ƒ /experiments/[experimentId]          5.82 kB         136 kB
+├ ○ /experiments/new                     5.19 kB         135 kB
+├ ○ /legacy/agents                       6.32 kB         136 kB
+├ ○ /legacy/decisions                      909 B         142 kB
+├ ○ /legacy/overview                     11.1 kB         130 kB
+├ ○ /legacy/what-if                      5.42 kB         135 kB
+├ ○ /login                               3.13 kB         106 kB
+├ ○ /operations                          6.99 kB         137 kB
+├ ○ /operations/agents                   4.81 kB         123 kB
+├ ƒ /operations/cases                    4.42 kB         135 kB
+├ ƒ /operations/recommendations          15.5 kB         154 kB
+├ ○ /operations/schedule                   176 B         134 kB
+├ ○ /operations/what-if                  5.66 kB         129 kB
+├ ƒ /overview                              179 B         134 kB
+├ ○ /research                            3.51 kB         122 kB
+├ ƒ /research/campaigns/[id]             5.64 kB         124 kB
+├ ƒ /research/episodes/[id]                172 B         124 kB
+├ ○ /research/import                     2.82 kB         121 kB
+├ ○ /research/jobs                       2.38 kB         126 kB
+├ ƒ /sc-matchppo/activity                  136 B         138 kB
+├ ƒ /sc-matchppo/compare                   136 B         138 kB
+├ ƒ /sc-matchppo/dashboard                 135 B         138 kB
+├ ƒ /sc-matchppo/decisions                 136 B         138 kB
+├ ƒ /sc-matchppo/factory                   136 B         138 kB
+├ ƒ /sc-matchppo/what-if                   135 B         138 kB
+└ ƒ /what-if                               179 B         134 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/1255-fc6c00ab2f765339.js      46.4 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          2.14 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

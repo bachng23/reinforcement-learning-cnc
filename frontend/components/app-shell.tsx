@@ -30,6 +30,27 @@ const navigation = [
   { href: "/agents", label: "Agent Control Room", icon: Bot },
   { href: "/what-if", label: "Compare controllers", icon: SlidersHorizontal },
 ];
+const scNavigation = [
+  { href: "/dispatch-simulator", label: "Dispatch Simulator", icon: Activity },
+  {
+    href: "/sc-matchppo/factory",
+    label: "Factory Simulation",
+    icon: LayoutDashboard,
+  },
+  { href: "/sc-matchppo/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  {
+    href: "/sc-matchppo/decisions",
+    label: "Decision Center",
+    icon: ClipboardCheck,
+  },
+  { href: "/sc-matchppo/activity", label: "Activity", icon: Bot },
+  {
+    href: "/sc-matchppo/compare",
+    label: "Compare controllers",
+    icon: SlidersHorizontal,
+  },
+  { href: "/sc-matchppo/what-if", label: "What-if", icon: SlidersHorizontal },
+];
 
 function NavItem({
   href,
@@ -67,10 +88,12 @@ export function AppShell({
   children,
   title = "Operations overview",
   simulationId,
+  simulationEngine,
 }: {
   children: ReactNode;
   title?: string;
   simulationId?: string;
+  simulationEngine?: "sc-matchppo";
 }) {
   const router = useRouter();
   const [user, setUser] = useState<TokenUser | null>(null);
@@ -117,6 +140,12 @@ export function AppShell({
       </div>
     );
   const displayName = user.fullName || user.username || user.role;
+  const isSC = simulationEngine === "sc-matchppo";
+  const params = new URLSearchParams(
+    isSC && typeof window !== "undefined" ? window.location.search : "",
+  );
+  if (simulationId) params.set("session", simulationId);
+  const suffix = params.size ? `?${params}` : "";
 
   return (
     <div
@@ -128,7 +157,7 @@ export function AppShell({
       </a>
       <aside className="workspace-sidebar" aria-label="Workspace sidebar">
         <Link
-          href={simulationId ? `/overview?session=${simulationId}` : "/overview"}
+          href={`${isSC ? "/dispatch-simulator" : "/overview"}${suffix}`}
           className="workspace-brand"
           title="Maintenance Coordination Workspace"
         >
@@ -143,13 +172,39 @@ export function AppShell({
           <p className={collapsed ? "sr-only" : "nav-group-label"}>
             Application
           </p>
-          {navigation.map((item) => (
-            <NavItem key={item.href} {...item} href={simulationId ? `${item.href}?session=${simulationId}` : item.href} collapsed={collapsed} />
+          {(isSC ? scNavigation : navigation).map((item) => (
+            <NavItem
+              key={item.href}
+              {...item}
+              href={`${item.href}${suffix}`}
+              collapsed={collapsed}
+            />
           ))}
-          {process.env.NEXT_PUBLIC_RESEARCH_ENABLED !== "false" && <>
-            <p className={collapsed ? "sr-only" : "nav-group-label nav-group-secondary"}>Research</p>
-            <NavItem href="/research" label="Research workspace" icon={FlaskConical} collapsed={collapsed} />
-          </>}
+          {!isSC && (
+            <NavItem
+              href="/dispatch-simulator"
+              label="SC-MatchPPO workspace"
+              icon={Activity}
+              collapsed={collapsed}
+            />
+          )}
+          {process.env.NEXT_PUBLIC_RESEARCH_ENABLED !== "false" && (
+            <>
+              <p
+                className={
+                  collapsed ? "sr-only" : "nav-group-label nav-group-secondary"
+                }
+              >
+                Research
+              </p>
+              <NavItem
+                href="/research"
+                label="Research workspace"
+                icon={FlaskConical}
+                collapsed={collapsed}
+              />
+            </>
+          )}
           <p
             className={
               collapsed ? "sr-only" : "nav-group-label nav-group-secondary"

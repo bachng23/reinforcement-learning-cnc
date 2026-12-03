@@ -1,0 +1,12 @@
+Source tree committed as 4b272632815347600990f22d03c62636cf19abb7.
+Command: npm run test:sc-matchppo:browser
+Evidence class: M1 public HTTP protocol fixtures; NOT checkpoint-backed acceptance.
+Final output tail:
+  ok 19 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:22:5 › explicit Start, REVIEW, read-only reload and complete machine topology (7.0s)
+  ok 20 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:58:5 › 422 retains selection, separate confirmation dispatches CM, history survives reload (7.6s)
+  ok 21 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:118:5 › lost response and stale revision never auto-resubmit (6.4s)
+  ok 22 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:157:5 › dropout 12 to 4, all six real-ID 3D stations and WebGL fallback (12.3s)
+  ok 23 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:197:5 › paired Compare and What-if use backend windows, trial source is unchanged (7.8s)
+  ok 24 [mobile-390] › tests\sc-matchppo-browser\workspace.spec.ts:233:5 › runtime unavailable and viewer states do not fabricate a session (2.2s)
+
+  24 passed (3.9m)

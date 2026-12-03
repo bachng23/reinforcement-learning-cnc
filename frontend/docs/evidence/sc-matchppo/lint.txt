@@ -1,0 +1,19 @@
+Source SHA: 4b272632815347600990f22d03c62636cf19abb7
+Command: npm run lint
+
+
+> cnc-research-console@0.1.0 lint
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+       - include was updated to add '.next-sc-final/types/**/*.ts'
+
+✔ No ESLint warnings or errors
