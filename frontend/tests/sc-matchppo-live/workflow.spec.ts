@@ -83,6 +83,11 @@ test("real release: create, review, incident/sensor history, completion and read
     await expect(page.locator(".sim-clock strong")).toContainText(
       `Hour ${hour + 1}`,
     );
+    await expect(
+      page.getByRole("region", { name: "Simulation activity" }).getByText(
+        "Reading events at the current revision…",
+      ),
+    ).toHaveCount(0);
     completed ||=
       (await page
         .locator(
