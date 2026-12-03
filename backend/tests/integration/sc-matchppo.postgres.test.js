@@ -226,10 +226,13 @@ test('timeout, service authentication and configuration failures remain distinct
 });
 
 test('legacy JCST and research replay identifiers still resolve their original data',async()=>{
-  const legacy=await prisma.demoSession.create({data:{ownerId:users.owner.id,requestKey:key(),requestHash:'b'.repeat(64),revision:7,payloadJson:{status:'RUNNING',primary:{state:{tick:5}},source:'original-legacy-data'}}});
+  const previousRelease = require('../../../ai_services/tests/fixtures/jcst-situations-runtime.json').healthy.runtime;
+  const legacy = await prisma.demoSession.create({ data: {
+    ownerId: users.owner.id, requestKey: key(), requestHash: 'b'.repeat(64), revision: 7, payloadJson: previousRelease,
+  } });
   const token=jwt.sign({id:users.owner.id},process.env.JWT_SECRET),headers={Authorization:'Bearer '+token};
   const response=await fetch(base+'/api/v1/research/demo/sessions/'+legacy.id,{headers}),body=await response.json();
-  expect(response.status).toBe(200);expect(body.data).toMatchObject({id:legacy.id,revision:7,source:'original-legacy-data'});
+  expect(response.status).toBe(200);expect(body.data).toMatchObject({id:legacy.id,revision:7,source_commit:previousRelease.source_commit,primary:previousRelease.primary});
   expect((await fetch(base+'/api/v1/research/schema',{headers})).status).toBe(200);
   expect((await fetch(base+'/api/v1/research/openapi.yaml',{headers})).status).toBe(200);
 });

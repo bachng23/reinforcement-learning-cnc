@@ -168,4 +168,15 @@ print(json.dumps(s))`;
   expect(full.body.data.history.samples).toHaveLength(514);
   const fullIds = new Set(full.body.data.history.events.map(e => e.eventId));
   expect(short.body.data.history.events.every(e => fullIds.has(e.eventId))).toBe(true);
+
+  const prefix = `/${row.id}`;
+  const [observation, factory, machine, incidents] = await Promise.all(
+    ['observation', 'factory', 'machines/M3', 'incidents'].map(resource => http(`${prefix}/${resource}`)));
+  for (const read of [observation, factory, machine, incidents]) {
+    expect(read).toMatchObject({ status: 200, body: { data: { tick: 320, revision: row.revision } } });
+  }
+  expect(incidents.body.data).toMatchObject({ limit: 1536, truncated: true, items: observation.body.data.incidents });
+  const incident = incidents.body.data.items[0];
+  expect(incident.failure.recordIndex).toBe(incident.openedAtTick - 1);
+  expect(await http(`${prefix}/incidents/${incident.incidentId}`)).toMatchObject({ status: 200, body: { data: { incident } } });
 }, 30000);

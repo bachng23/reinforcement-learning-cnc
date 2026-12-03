@@ -48,3 +48,35 @@ test('context is cloned independently of physical session input', () => {
   const a = contextSnapshot(), b = contextSnapshot(); a.machines[0].name = 'Changed';
   expect(b.machines[0].name).toBe('CNC turning center'); expect(b.machines[0].assignedBatch.quantity).toBeNull();
 });
+
+test('a retained physical incident keeps its ID when older records expire', () => {
+  const r = row();
+  for (let i = 0; i < 70; i++) append(r, i === 69 ? [failure(70)] : []);
+  const incident = project(r).incidents[0];
+  expect(incident).toMatchObject({ status: 'OPEN', failure: { recordIndex: 69, tick: 70 } });
+
+  for (let i = 70; i < 320; i++) append(r, []);
+  r.payloadJson.primary.records = r.payloadJson.primary.records.slice(-256);
+  expect(project(r)).toMatchObject({ firstTick: 64, metadata: { tick: 320 }, incidents: [incident] });
+});
+
+test('an ongoing corrective job can complete after its start and failure have expired', () => {
+  const r = row();
+  for (let i = 0; i < 63; i++) append(r, i === 62 ? [failure(63)] : []);
+  append(r, [{ type: 'start', tick: 63, machine: 0, component: 0, technician: 0, kind: 'CM', duration: 4 }], [[0, 0, 0]]);
+  for (let i = 64; i < 320; i++) append(r,
+    i === 66 ? [{ type: 'completion', tick: 67, machine: 0, component: 0, technician: 0, kind: 'CM' }] : []);
+  r.payloadJson.primary.records = r.payloadJson.primary.records.slice(-256);
+  expect(project(r)).toMatchObject({ incidents: [], services: [], machines: [{ machineState: 'WORKING' },
+    { machineState: 'WORKING' }, { machineState: 'WORKING' }] });
+});
+
+test('applied JCST injections affect machine state without fabricating a physical failure', () => {
+  const { afterInjection, completed } = require('../../ai_services/tests/fixtures/jcst-situations-runtime.json');
+  const injected = project({ ...row(), payloadJson: afterInjection });
+  expect(injected.machines[2].machineState).toBe('BREAKDOWN');
+  expect(injected.incidents).toEqual([]);
+  const repaired = project({ ...row(), payloadJson: completed });
+  expect(repaired.machines[2].machineState).toBe('WORKING');
+  expect(repaired.services).toEqual([expect.objectContaining({ machineId: 'M3', kind: 'CM', completedAtTick: 2 })]);
+});

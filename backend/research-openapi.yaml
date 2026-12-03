@@ -39,8 +39,11 @@ paths:
         one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use
         session/lane/failure record/event identity, sorted source positions descending; timeline positions
         ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM.
-        Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent
-        truncation.
+        Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained
+        intervals (1536 possible failures). Incident lists report truncated when earlier intervals have
+        expired. Current state remains visible, but incidents and maintenance history only report failures and
+        starts with retained evidence. Injected incident evidence is available through the JCST situations
+        API.
       parameters:
         - name: expectedRevision
           in: query
@@ -926,8 +929,11 @@ paths:
         one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use
         session/lane/failure record/event identity, sorted source positions descending; timeline positions
         ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM.
-        Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent
-        truncation.
+        Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained
+        intervals (1536 possible failures). Incident lists report truncated when earlier intervals have
+        expired. Current state remains visible, but incidents and maintenance history only report failures and
+        starts with retained evidence. Injected incident evidence is available through the JCST situations
+        API.
       parameters:
         - name: expectedRevision
           in: query
@@ -1005,8 +1011,11 @@ paths:
         one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use
         session/lane/failure record/event identity, sorted source positions descending; timeline positions
         ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM.
-        Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent
-        truncation.
+        Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained
+        intervals (1536 possible failures). Incident lists report truncated when earlier intervals have
+        expired. Current state remains visible, but incidents and maintenance history only report failures and
+        starts with retained evidence. Injected incident evidence is available through the JCST situations
+        API.
       parameters:
         - name: expectedRevision
           in: query
@@ -1183,8 +1192,11 @@ paths:
         one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use
         session/lane/failure record/event identity, sorted source positions descending; timeline positions
         ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM.
-        Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent
-        truncation.
+        Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained
+        intervals (1536 possible failures). Incident lists report truncated when earlier intervals have
+        expired. Current state remains visible, but incidents and maintenance history only report failures and
+        starts with retained evidence. Injected incident evidence is available through the JCST situations
+        API.
       parameters:
         - name: expectedRevision
           in: query
@@ -1270,8 +1282,11 @@ paths:
         one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use
         session/lane/failure record/event identity, sorted source positions descending; timeline positions
         ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM.
-        Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent
-        truncation.
+        Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained
+        intervals (1536 possible failures). Incident lists report truncated when earlier intervals have
+        expired. Current state remains visible, but incidents and maintenance history only report failures and
+        starts with retained evidence. Injected incident evidence is available through the JCST situations
+        API.
       parameters:
         - name: expectedRevision
           in: query
@@ -2260,14 +2275,15 @@ components:
         recordIndex:
           type: integer
           minimum: 0
-          maximum: 63
+          maximum: 2147483647
+          description: Absolute tick of the physical interval.
         eventIndex:
           type: integer
           minimum: 0
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         type:
           enum:
             - failure
@@ -2314,11 +2330,11 @@ components:
         decisionIndex:
           type: integer
           minimum: 0
-          maximum: 63
+          maximum: 255
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         actor:
           type: string
         reason:
@@ -2372,18 +2388,18 @@ components:
         openedAtTick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         serviceStartedAtTick:
           anyOf:
             - type: integer
               minimum: 0
-              maximum: 64
+              maximum: 2147483647
             - type: 'null'
         resolvedAtTick:
           anyOf:
             - type: integer
               minimum: 0
-              maximum: 64
+              maximum: 2147483647
             - type: 'null'
         failure:
           $ref: '#/components/schemas/DemoPhysicalEvidence'
@@ -2434,12 +2450,12 @@ components:
         startedAtTick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         completedAtTick:
           anyOf:
             - type: integer
               minimum: 0
-              maximum: 64
+              maximum: 2147483647
             - type: 'null'
         durationTicks:
           type: integer
@@ -2479,7 +2495,7 @@ components:
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         lane:
           const: primary
         contextStatus:
@@ -2520,7 +2536,7 @@ components:
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         lane:
           const: primary
         contextStatus:
@@ -2610,12 +2626,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DemoServiceHistory'
-          maxItems: 192
+          maxItems: 768
         incidentIds:
           type: array
           items:
             type: string
-          maxItems: 128
+          maxItems: 512
       required:
         - sessionId
         - revision
@@ -2647,7 +2663,7 @@ components:
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         lane:
           const: primary
         contextStatus:
@@ -2670,11 +2686,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DemoIncident'
-          maxItems: 384
+          maxItems: 1536
         limit:
-          const: 384
+          enum:
+            - 384
+            - 1536
         truncated:
-          const: false
+          type: boolean
       required:
         - sessionId
         - revision
@@ -2700,7 +2718,7 @@ components:
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         lane:
           const: primary
         contextStatus:
@@ -2747,7 +2765,7 @@ components:
         tick:
           type: integer
           minimum: 0
-          maximum: 64
+          maximum: 2147483647
         lane:
           const: primary
         contextStatus:
@@ -2780,12 +2798,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DemoIncident'
-          maxItems: 384
+          maxItems: 1536
         maintenanceHistory:
           type: array
           items:
             $ref: '#/components/schemas/DemoServiceHistory'
-          maxItems: 192
+          maxItems: 768
       required:
         - sessionId
         - revision

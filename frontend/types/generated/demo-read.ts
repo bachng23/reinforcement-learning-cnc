@@ -285,6 +285,9 @@ export interface DemoMachineState {
  * via the `definition` "DemoPhysicalEvidence".
  */
 export interface DemoPhysicalEvidence {
+  /**
+   * Absolute tick of the physical interval.
+   */
   recordIndex: number;
   eventIndex: number;
   tick: number;
@@ -401,11 +404,11 @@ export interface DemoMachineRead {
     remainingTicks: number;
   }[];
   /**
-   * @maxItems 192
+   * @maxItems 768
    */
   maintenanceHistory: DemoServiceHistory[];
   /**
-   * @maxItems 128
+   * @maxItems 512
    */
   incidentIds: string[];
 }
@@ -423,11 +426,11 @@ export interface DemoIncidentListRead {
   contextOrigin: "ILLUSTRATIVE_DEMO" | null;
   context: DemoContext | null;
   /**
-   * @maxItems 384
+   * @maxItems 1536
    */
   items: DemoIncident[];
-  limit: 384;
-  truncated: false;
+  limit: 384 | 1536;
+  truncated: boolean;
 }
 /**
  * This interface was referenced by `DemoReadCatalog`'s JSON-Schema
@@ -464,11 +467,11 @@ export interface DemoObservationRead {
    */
   machines: DemoMachineState[];
   /**
-   * @maxItems 384
+   * @maxItems 1536
    */
   incidents: DemoIncident[];
   /**
-   * @maxItems 192
+   * @maxItems 768
    */
   maintenanceHistory: DemoServiceHistory[];
 }

@@ -6,7 +6,7 @@ const source = fs.readFileSync(file, 'utf8');
 const doc = yaml.safeLoad(source);
 const examples = require('../docs/jcst-context-examples.json');
 const ref = name => ({ $ref: '#/components/schemas/' + name });
-const text = { type: 'string' }, nat = { type: 'integer', minimum: 0 }, tick = { ...nat, maximum: 64 };
+const text = { type: 'string' }, nat = { type: 'integer', minimum: 0 }, tick = { ...nat, maximum: 2147483647 };
 const nullable = value => ({ anyOf: [value, { type: 'null' }] });
 const array = (items, maxItems) => ({ type: 'array', items, ...(maxItems == null ? {} : { maxItems }) });
 const obj = properties => ({ type: 'object', additionalProperties: false, properties, required: Object.keys(properties) });
@@ -26,10 +26,10 @@ schemas.DemoMachineState = obj({ machineId, simulatorMachineIndex: { ...nat, max
   machineState: { enum: ['WORKING', 'BREAKDOWN', 'IN_SERVICE'] },
   components: array(obj({ componentId, ageTicks: nat, failed: { type: 'boolean' } }), 2),
   currentJobs: array(obj({ technicianId: text, componentId, kind: { enum: ['PM', 'CM'] }, remainingTicks: { type: 'integer', minimum: 1 } }), 3) });
-schemas.DemoPhysicalEvidence = obj({ recordIndex: { ...nat, maximum: 63 }, eventIndex: nat, tick,
+schemas.DemoPhysicalEvidence = obj({ recordIndex: { ...tick, description: "Absolute tick of the physical interval." }, eventIndex: nat, tick,
   type: { enum: ['failure', 'start', 'completion'] }, machineId, componentId, technicianId: nullable(text),
   kind: nullable({ enum: ['PM', 'CM'] }), durationTicks: nullable({ type: 'integer', minimum: 1 }) });
-schemas.DemoDecisionEvidence = obj({ decisionIndex: { ...nat, maximum: 63 }, tick, actor: text, reason: text,
+schemas.DemoDecisionEvidence = obj({ decisionIndex: { ...nat, maximum: 255 }, tick, actor: text, reason: text,
   action: array(array(nat, 3), 3), override: { type: 'boolean' } });
 schemas.DemoIncident = obj({ incidentId: text, machineId, simulatorMachineIndex: { ...nat, maximum: 2 }, componentId,
   simulatorComponentIndex: { ...nat, maximum: 1 }, status: { enum: ['OPEN', 'IN_SERVICE', 'RESOLVED'] },
@@ -40,11 +40,11 @@ schemas.DemoServiceHistory = obj({ serviceId: text, machineId, componentId, tech
   start: ref('DemoPhysicalEvidence'), completion: nullable(ref('DemoPhysicalEvidence')), decision: nullable(ref('DemoDecisionEvidence')) });
 schemas.DemoFactoryRead = obj(shared);
 schemas.DemoMachineRead = obj({ ...shared, profile: nullable(ref('DemoMachineProfile')), assignedBatch: nullable(ref('DemoBatch')),
-  ...schemas.DemoMachineState.properties, maintenanceHistory: array(ref('DemoServiceHistory'), 192), incidentIds: array(text, 128) });
-schemas.DemoIncidentListRead = obj({ ...shared, items: array(ref('DemoIncident'), 384), limit: { const: 384 }, truncated: { const: false } });
+  ...schemas.DemoMachineState.properties, maintenanceHistory: array(ref('DemoServiceHistory'), 768), incidentIds: array(text, 512) });
+schemas.DemoIncidentListRead = obj({ ...shared, items: array(ref('DemoIncident'), 1536), limit: { enum: [384, 1536] }, truncated: { type: "boolean" } });
 schemas.DemoIncidentRead = obj({ ...shared, incident: ref('DemoIncident'), machine: ref('DemoMachineState') });
 schemas.DemoObservationRead = obj({ ...shared, status: { enum: ['RUNNING', 'REVIEW', 'COMPLETE'] },
-  machines: array(ref('DemoMachineState'), 3), incidents: array(ref('DemoIncident'), 384), maintenanceHistory: array(ref('DemoServiceHistory'), 192) });
+  machines: array(ref('DemoMachineState'), 3), incidents: array(ref('DemoIncident'), 1536), maintenanceHistory: array(ref('DemoServiceHistory'), 768) });
 const errors = { 400: 'VALIDATION_ERROR: unknown/repeated query, invalid expectedRevision or filter',
   401: 'UNAUTHORIZED: invalid token/inactive user', 404: 'DEMO_NOT_FOUND / DEMO_MACHINE_NOT_FOUND / DEMO_INCIDENT_NOT_FOUND',
   409: 'DEMO_STALE: discard related reads and refetch the same revision',
@@ -58,7 +58,7 @@ for (const [suffix, name, resource] of [['observation', 'DemoObservationRead'], 
   const existingPost = suffix === 'incidents' ? { post: { $ref: './docs/jcst-situations.openapi.yaml#/paths/~1sessions~1{id}~1incidents/post' } } : {};
   doc.paths['/demo/sessions/{id}/' + suffix] = { parameters: [{ $ref: '#/components/parameters/id' }], ...existingPost, get: {
     summary: 'Read ' + suffix + ' from one authorized persisted session revision',
-    description: 'Read-only primary-lane projection; never prepares policy or advances the simulator. ADMIN/owner scope matches session reads. Context is ILLUSTRATIVE_DEMO, quantities/deadlines may be null; legacy context is MISSING_LEGACY. All time fields use simulator ticks; positions use dimensionless schematic grid units. With expectedRevision, concurrent changes return DEMO_STALE; observation bundles all views in one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use session/lane/failure record/event identity, sorted source positions descending; timeline positions ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM. Lists are complete, max 384 failures (64 records x 3 machines x 2 components), no pagination or silent truncation.',
+    description: 'Read-only primary-lane projection; never prepares policy or advances the simulator. ADMIN/owner scope matches session reads. Context is ILLUSTRATIVE_DEMO, quantities/deadlines may be null; legacy context is MISSING_LEGACY. All time fields use simulator ticks; positions use dimensionless schematic grid units. With expectedRevision, concurrent changes return DEMO_STALE; observation bundles all views in one row read. No query parameters beyond those declared; repeated fields rejected. Incidents use session/lane/failure record/event identity, sorted source positions descending; timeline positions ascend. Recurrence is a new identity. CM completion resolves only its incident; PM cannot resolve CM. Finite episodes have at most 384 physical failures. Continuous sessions project up to 256 retained intervals (1536 possible failures). Incident lists report truncated when earlier intervals have expired. Current state remains visible, but incidents and maintenance history only report failures and starts with retained evidence. Injected incident evidence is available through the JCST situations API.',
     parameters, responses: { '200': { description: 'Persisted snapshot projection', headers: { 'Cache-Control': { schema: { const: 'no-store' } } },
       content: { 'application/json': { schema: obj({ success: { const: true }, data: ref(name) }) } } },
       ...Object.fromEntries(Object.entries(errors).map(([code, description]) => [code, { description,

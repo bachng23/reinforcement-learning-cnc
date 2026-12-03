@@ -67,7 +67,7 @@ router.get('/demo/sessions/:id/incidents', async (req, res) => {
   const row = await demo.read(req.user, sessionId);
   const base = situations.incidents(row);
   try {
-    const obs = await require('./demo-observation').read(req.user, sessionId, 'incidents', undefined, req.query);
+    const obs = require('./demo-observation').readProjected(row, 'incidents', undefined, {});
     return ok(res, { ...obs, ...base });
   } catch (error) {
     if (error?.code === 'DEMO_TRACE_INVALID') return ok(res, base);

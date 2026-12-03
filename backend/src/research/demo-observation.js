@@ -2,21 +2,25 @@ const { z } = require('zod');
 const { ApiError, fromZodError } = require('../lib/api-error');
 const { canonical } = require('./artifact-store');
 const n = z.number().int().nonnegative();
+const tick = n.max(2147483647);
+const historyLimit = 256;
 const m = n.max(2), c = n.max(1), t = n.max(2);
 const job = z.object({ machine: m, component: c, technician: t, kind: z.enum(['PM', 'CM']), remaining: n.positive() });
-const state = z.object({ tick: n.max(64), components: z.array(z.array(z.object({ age: n, failed: z.boolean() })).length(2)).length(3),
+const state = z.object({ tick, components: z.array(z.array(z.object({ age: n, failed: z.boolean() })).length(2)).length(3),
   jobs: z.array(job.nullable()).min(2).max(3) }).refine(value => value.jobs.every((j, index) => !j || j.technician === index));
 const action = z.array(z.tuple([m, c, t])).max(3);
 const event = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('failure'), tick: n.max(64), machine: m, component: c }),
-  ...['start', 'completion'].map(type => z.object({ type: z.literal(type), tick: n.max(64), machine: m, component: c,
+  z.object({ type: z.literal('failure'), tick, machine: m, component: c }),
+  ...['start', 'completion'].map(type => z.object({ type: z.literal(type), tick, machine: m, component: c,
     technician: t, kind: z.enum(['PM', 'CM']), ...(type === 'start' ? { duration: n.positive() } : {}) })),
-  z.object({ type: z.literal('occupancy'), tick: n.max(64), machine: m, component: c, technician: t, remaining: n.positive() }),
+  z.object({ type: z.literal('occupancy'), tick, machine: m, component: c, technician: t, remaining: n.positive() }),
 ]);
-const record = z.object({ tick: n.max(63), before: state, after: state, action, events: z.array(event).max(30) });
-const payload = z.object({ primary: z.object({ state, records: z.array(record).max(64) }),
-  decisions: z.array(z.object({ tick: n.max(63), actor: z.string(), reason: z.string(), action,
-    proposed_action: action, override: z.boolean() })).max(64), status: z.enum(['RUNNING', 'REVIEW', 'COMPLETE']) });
+const record = z.object({ tick, before: state, after: state, action, events: z.array(event).max(30) });
+const payload = z.object({ primary: z.object({ state, records: z.array(record).max(historyLimit) }),
+  incidents: z.array(z.object({ status: z.enum(['APPLIED', 'SCHEDULED', 'SKIPPED']),
+    appliedTick: tick.nullable(), machineIndex: m, componentIndex: c })).default([]),
+  decisions: z.array(z.object({ tick, actor: z.string(), reason: z.string(), action,
+    proposed_action: action, override: z.boolean() })).max(historyLimit), status: z.enum(['RUNNING', 'REVIEW', 'COMPLETE']) });
 const query = z.object({ expectedRevision: z.string().regex(/^(0|[1-9][0-9]*)$/).transform(Number).pipe(n.max(2147483647)).optional() }).strict();
 const filters = query.extend({ status: z.enum(['OPEN', 'IN_SERVICE', 'RESOLVED']).optional(), machineId: z.enum(['M1', 'M2', 'M3']).optional() });
 const invalid = () => new ApiError(500, 'DEMO_TRACE_INVALID', 'Stored simulation evidence is inconsistent');
@@ -31,13 +35,54 @@ function context(row) {
 function project(row) {
   const parsed = payload.safeParse(row.payloadJson);
   if (!parsed.success) throw invalid();
-  const { primary, decisions } = parsed.data;
-  if (primary.records.length !== primary.state.tick) throw invalid();
+  const { primary, decisions, incidents: injections } = parsed.data;
+  const first = primary.records[0]?.before ?? primary.state;
+  const firstTick = first.tick;
+  if (primary.records.length !== Math.min(primary.state.tick, historyLimit)) throw invalid();
   const incidents = [], services = [], active = new Map(), activeService = new Map();
   const key = (machine, component) => `${machine}:${component}`;
-  for (const [recordIndex, r] of primary.records.entries()) {
-    if (r.tick !== recordIndex || r.before.tick !== r.tick || r.after.tick !== r.tick + 1 ||
-      (recordIndex && canonical(r.before) !== canonical(primary.records[recordIndex - 1].after))) throw invalid();
+  const injectionsByTick = new Map();
+  for (const injection of injections) {
+    if (injection.status !== 'APPLIED') continue;
+    if (injection.appliedTick === null || injection.appliedTick > primary.state.tick) throw invalid();
+    const list = injectionsByTick.get(injection.appliedTick) ?? [];
+    list.push(injection);
+    injectionsByTick.set(injection.appliedTick, list);
+  }
+  // State can carry failures and jobs that began before the retained records.
+  // Track their continuity without publishing a start or failure that was not observed.
+  for (const [mi, components] of first.components.entries()) {
+    for (const [ci, component] of components.entries()) {
+      if (component.failed) {
+        if (firstTick === 0 && !injectionsByTick.get(0)?.some(i => i.machineIndex === mi && i.componentIndex === ci)) throw invalid();
+        active.set(key(mi, ci), null);
+      }
+    }
+  }
+  for (const j of first.jobs.filter(Boolean)) {
+    const pair = key(j.machine, j.component);
+    if (firstTick === 0 || activeService.has(pair) || active.has(pair) !== (j.kind === 'CM')) throw invalid();
+    activeService.set(pair, { technicianId: `T${j.technician + 1}`, machineId: `M${j.machine + 1}`, kind: j.kind,
+      endTick: firstTick + j.remaining, history: null });
+  }
+  function applyInjections(stateBeforeInjection) {
+    const applied = injectionsByTick.get(stateBeforeInjection.tick);
+    if (!applied?.length) return stateBeforeInjection;
+    const boundary = structuredClone(stateBeforeInjection);
+    for (const injection of applied) {
+      const { machineIndex, componentIndex } = injection;
+      const parts = boundary.components[machineIndex];
+      if (parts.some(part => part.failed) || boundary.jobs.some(j => j?.machine === machineIndex)) throw invalid();
+      parts[componentIndex].failed = true;
+      active.set(key(machineIndex, componentIndex), null);
+    }
+    return boundary;
+  }
+  let boundary = first;
+  for (const r of primary.records) {
+    if (r.tick !== boundary.tick || r.before.tick !== r.tick || r.after.tick !== r.tick + 1 ||
+      canonical(r.before) !== canonical(boundary)) throw invalid();
+    const recordIndex = r.tick;
     for (const [eventIndex, e] of r.events.entries()) {
       if (e.tick !== r.tick + (['failure', 'completion'].includes(e.type) ? 1 : 0)) throw invalid();
       const evidence = { recordIndex, eventIndex, tick: e.tick, type: e.type, machineId: `M${e.machine + 1}`,
@@ -63,27 +108,39 @@ function project(row) {
         const service = { serviceId: `js1:${recordIndex}:${eventIndex}`, machineId: evidence.machineId,
           componentId: evidence.componentId, technicianId: evidence.technicianId, kind: e.kind,
           startedAtTick: e.tick, completedAtTick: null, durationTicks: e.duration, start: evidence, completion: null, decision };
-        services.push(service); activeService.set(pair, service);
+        services.push(service);
+        activeService.set(pair, { technicianId: evidence.technicianId, machineId: evidence.machineId, kind: e.kind,
+          endTick: e.tick + e.duration, history: service });
         if (e.kind === 'CM') {
           const incident = active.get(pair);
-          if (!incident || incident.status !== 'OPEN') throw invalid();
-          incident.status = 'IN_SERVICE'; incident.serviceStartedAtTick = e.tick; incident.timeline.push(evidence);
-          if (decision) incident.decisions.push(decision);
+          if (!active.has(pair) || (incident && incident.status !== 'OPEN')) throw invalid();
+          if (incident) {
+            incident.status = 'IN_SERVICE'; incident.serviceStartedAtTick = e.tick; incident.timeline.push(evidence);
+            if (decision) incident.decisions.push(decision);
+          }
         } else if (active.has(pair)) throw invalid();
       } else if (e.type === 'completion') {
         const service = activeService.get(pair);
         if (!service || service.kind !== e.kind || service.technicianId !== evidence.technicianId ||
-          service.startedAtTick + service.durationTicks !== e.tick) throw invalid();
-        service.completedAtTick = e.tick; service.completion = evidence; activeService.delete(pair);
+          service.endTick !== e.tick) throw invalid();
+        if (service.history) {
+          service.history.completedAtTick = e.tick;
+          service.history.completion = evidence;
+        }
+        activeService.delete(pair);
         if (e.kind === 'CM') {
           const incident = active.get(pair);
-          if (!incident || incident.status !== 'IN_SERVICE') throw invalid();
-          incident.status = 'RESOLVED'; incident.resolvedAtTick = e.tick; incident.timeline.push(evidence); active.delete(pair);
+          if (!active.has(pair) || (incident && incident.status !== 'IN_SERVICE')) throw invalid();
+          if (incident) {
+            incident.status = 'RESOLVED'; incident.resolvedAtTick = e.tick; incident.timeline.push(evidence);
+          }
+          active.delete(pair);
         }
       }
     }
+    boundary = applyInjections(r.after);
   }
-  if (primary.records.length && canonical(primary.records.at(-1).after) !== canonical(primary.state)) throw invalid();
+  if (canonical(boundary) !== canonical(primary.state)) throw invalid();
   for (const [mi, components] of primary.state.components.entries()) for (const [ci, component] of components.entries())
     if (component.failed !== active.has(key(mi, ci))) throw invalid();
   const jobs = primary.state.jobs.filter(Boolean);
@@ -91,7 +148,7 @@ function project(row) {
   for (const j of jobs) {
     const service = activeService.get(key(j.machine, j.component));
     if (!service || service.technicianId !== `T${j.technician + 1}` || service.kind !== j.kind ||
-      service.startedAtTick + service.durationTicks - primary.state.tick !== j.remaining) throw invalid();
+      service.endTick - primary.state.tick !== j.remaining) throw invalid();
   }
   const metadata = { sessionId: row.id, revision: row.revision, tick: primary.state.tick, lane: 'primary' };
   const machines = primary.state.components.map((components, index) => {
@@ -101,13 +158,16 @@ function project(row) {
       machineState: currentJobs.length ? 'IN_SERVICE' : components.some(c => c.failed) ? 'BREAKDOWN' : 'WORKING',
       components: components.map((c, i) => ({ componentId: `C${i + 1}`, ageTicks: c.age, failed: c.failed })), currentJobs };
   });
-  return { metadata, context: context(row), machines, incidents: incidents.reverse(), services };
+  return { metadata, context: context(row), machines, incidents: incidents.reverse(), services, firstTick };
 }
 async function read(user, sessionId, kind, resourceId, rawQuery) {
-  const parsed = (kind === 'incidents' ? filters : query).safeParse(rawQuery);
-  if (!parsed.success) throw fromZodError(parsed.error);
+  const filter = (kind === 'incidents' ? filters : query).safeParse(rawQuery);
+  if (!filter.success) throw fromZodError(filter.error);
   const row = await require('./demo-service').read(user, sessionId);
-  if (parsed.data.expectedRevision != null && row.revision !== parsed.data.expectedRevision)
+  return readProjected(row, kind, resourceId, filter.data);
+}
+function readProjected(row, kind, resourceId, filter) {
+  if (filter.expectedRevision != null && row.revision !== filter.expectedRevision)
     throw new ApiError(409, 'DEMO_STALE', 'Session changed; discard related reads and reload the same revision');
   const p = project(row), shared = { ...p.metadata, ...p.context };
   if (kind === 'observation') return { ...shared, status: row.payloadJson.status, machines: p.machines,
@@ -126,7 +186,7 @@ async function read(user, sessionId, kind, resourceId, rawQuery) {
     if (!incident) throw new ApiError(404, 'DEMO_INCIDENT_NOT_FOUND', 'Incident was not found');
     return { ...shared, incident, machine: p.machines.find(m => m.machineId === incident.machineId) };
   }
-  return { ...shared, items: p.incidents.filter(i => (!parsed.data.status || i.status === parsed.data.status) &&
-    (!parsed.data.machineId || i.machineId === parsed.data.machineId)), limit: 384, truncated: false };
+  return { ...shared, items: p.incidents.filter(i => (!filter.status || i.status === filter.status) &&
+    (!filter.machineId || i.machineId === filter.machineId)), limit: p.metadata.tick <= 64 ? 384 : historyLimit * 6, truncated: p.firstTick > 0 };
 }
-module.exports = { project, read, incidentId };
+module.exports = { project, read, readProjected, incidentId };
