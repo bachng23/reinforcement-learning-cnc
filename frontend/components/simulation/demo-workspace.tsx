@@ -165,11 +165,11 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
   const openView=useCallback((nextView: DemoView, sessionId: string, workshop=layoutId) => {
     setLocalView(nextView);
     const url = new URL(window.location.href);
-    const fromObservation = url.pathname === '/overview' || url.searchParams.get('returnTo') === 'overview';
+    const fromObservation = showObservation || url.searchParams.get('returnTo') === 'overview';
     url.pathname = nextView === 'overview' && fromObservation ? '/overview' : routes[nextView];
     if (nextView === 'overview' && fromObservation) {
       url.searchParams.delete('returnTo');
-      url.searchParams.delete('machine');
+      if (/^M[1-3]$/.test(url.searchParams.get('machine') ?? '')) url.searchParams.delete('machine');
       url.searchParams.delete('incident');
     } else if (fromObservation) {
       url.searchParams.set('returnTo', 'overview');
@@ -177,7 +177,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
     url.searchParams.set('session', sessionId);
     url.searchParams.set('workshop', workshop);
     window.history.replaceState(null, '', url);
-  },[layoutId]);
+  },[layoutId, showObservation]);
 
   const mounted=useRef(true);
   const commandAbort=useRef<AbortController | null>(null);
