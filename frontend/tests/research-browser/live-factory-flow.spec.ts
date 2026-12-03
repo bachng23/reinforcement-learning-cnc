@@ -18,7 +18,7 @@ test('real learned-policy factory flow: failure, inspection, review, CM, reload 
     const result = await page.request.get(`http://127.0.0.1:5108/api/v1/research/demo/sessions/${session.id}`); expect(result.ok()).toBe(true); return (await result.json()).data as Simulation;
   };
   const observe = async() => {
-    const current = await read(); const response = await page.request.get(`http://127.0.0.1:5108/api/v1/research/demo/sessions/${session.id}/observation?expectedRevision=${current.revision}`);
+    const response = await page.request.get(`http://127.0.0.1:5108/api/v1/research/demo/sessions/${session.id}/observation`);
     expect(response.ok()).toBe(true); return (await response.json()).data as DemoObservationRead;
   };
   await page.getByLabel('Simulation speed').selectOption('200');

@@ -15,6 +15,7 @@ export function DecisionView({session,busy,onDecide,automatic=false,blocked=fals
   const disabled=busy||blocked||forbidden||invalidWorkforce;
   return <section className="sim-panel sim-decision" aria-labelledby="simulation-decision-title"><div className="sim-panel-heading"><div><h2 id="simulation-decision-title">{pending ? 'Recommended assignments' : 'Maintenance proposal'}</h2><p>{pending ? 'Confirm the assignments to continue.' : session.status === 'COMPLETE' ? 'Episode completed' : 'Run the simulation to receive the next proposal.'}</p></div></div>
     {pending && <>
+      <p className="sim-footnote">Registered policy {session.primary.controller} recommends {matchingLabel(pending.action)}.</p>
       {invalidWorkforce&&<p role="alert" className="sim-error">This proposal does not match current workforce availability. Refresh the session before deciding.</p>}
       {workforce?.rows?.some(row=>row.availability==='ABSENT')&&<ul className="sim-footnote">{workforce.rows.filter(row=>row.availability==='ABSENT').map(row=><li key={row.technicianIndex}>T{row.technicianIndex+1}: Technician absent · returns t{row.returnTick} ({simulationTime(session,row.returnTick!).time}). Not eligible for new assignments.</li>)}</ul>}
       {forbidden&&<p role="status" className="sim-inspection-note">Your role can inspect the simulation but cannot approve or override assignments.</p>}
