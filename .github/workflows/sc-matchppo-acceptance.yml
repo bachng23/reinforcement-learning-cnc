@@ -1,0 +1,38 @@
+name: SC-MatchPPO fixture contracts
+on:
+  pull_request:
+    paths:
+      - 'contracts/sc-matchppo-acceptance/**'
+      - 'scripts/sc-matchppo/**'
+      - 'tests/sc-matchppo-acceptance/**'
+      - '.github/workflows/sc-matchppo-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/sc-matchppo-acceptance/package-lock.json
+      - run: npm ci
+        working-directory: tests/sc-matchppo-acceptance
+      - run: node scripts/sc-matchppo/generate-fixtures.mjs --check
+      - run: npm test
+        working-directory: tests/sc-matchppo-acceptance
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/sc-matchppo-acceptance
+      - run: npm run test:browser
+        working-directory: tests/sc-matchppo-acceptance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sc-matchppo-fixture-diagnostics
+          path: artifacts/sc-matchppo-fixture-browser
+          if-no-files-found: ignore
+# This gate intentionally has no staging secrets and makes no checkpoint-backed claim.

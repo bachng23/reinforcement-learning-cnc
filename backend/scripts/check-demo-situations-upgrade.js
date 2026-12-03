@@ -42,7 +42,7 @@ async function main() {
       const result = {};
       for (const { tablename } of tables) {
         if (!/^[a-z_]+$/.test(tablename)) throw Error('Unsafe table');
-        const projection = tablename === 'demo_sessions' ? "to_jsonb(t) - 'source_snapshot_id'" : 'to_jsonb(t)';
+        const projection = tablename === 'demo_sessions' ? "to_jsonb(t) - 'source_snapshot_id' - 'context_json'" : 'to_jsonb(t)';
         const rows = await db.$queryRawUnsafe(`SELECT (${projection})::text AS row FROM "${schema}"."${tablename}" t ORDER BY (${projection})::text`);
         result[tablename] = { count: rows.length, hash: createHash('sha256').update(JSON.stringify(rows)).digest('hex') };
       }

@@ -12,6 +12,8 @@
     "test": "jest",
     "test:integration": "node tests/integration/run-integration-tests.js",
     "test:maintenance-analytics": "node tests/integration/run-integration-tests.js --maintenance-analytics",
+    "test:sc-matchppo": "node tests/integration/run-integration-tests.js --sc-matchppo",
+    "sc-matchppo:smoke": "node scripts/smoke-sc-matchppo-aims.js",
     "prisma:generate": "npx prisma generate",
     "prisma:migrate": "npx prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",
@@ -42,8 +44,10 @@
   },
   "devDependencies": {
     "@prisma/config": "^6.19.3",
-    "js-yaml": "^3.15.2",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
     "jest": "^30.2.0",
+    "js-yaml": "^3.15.2",
     "nodemon": "^3.1.14",
     "prisma": "^6.2.1"
   },

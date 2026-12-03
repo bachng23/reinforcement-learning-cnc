@@ -1,0 +1,39 @@
+{
+  "kind": "response",
+  "schema": "EventPage",
+  "status": 200,
+  "payload": {
+    "success": true,
+    "data": {
+      "sessionId": "10000000-0000-4000-8000-000000000001",
+      "revision": 8,
+      "hour": 4,
+      "stepSeconds": 3600,
+      "items": [
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsImZhaWx1cmU6MTpNMSJd",
+          "hour": 1,
+          "type": "MACHINE_FAILED",
+          "lineId": "L1",
+          "machineId": "M1",
+          "technicianId": null,
+          "jobId": null,
+          "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd",
+          "sequence": 1
+        },
+        {
+          "id": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJldmVudCIsIkNNX1NUQVJURUQ6am9iOjE6TTEiXQ",
+          "hour": 1,
+          "type": "CM_STARTED",
+          "lineId": "L1",
+          "machineId": "M1",
+          "technicianId": "T1",
+          "jobId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJqb2IiLCJqb2I6MTpNMSJd",
+          "incidentId": "sc1_WyIxMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJpbmNpZGVudCIsImZhaWx1cmU6MTpNMSJd",
+          "sequence": 2
+        }
+      ],
+      "nextCursor": "synthetic-cursor-not-for-real-API"
+    }
+  }
+}

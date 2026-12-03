@@ -1,0 +1,9 @@
+{
+  "kind": "request",
+  "schema": "CreateSession",
+  "payload": {
+    "preset": "dropout-50",
+    "seed": 991234321,
+    "reviewMode": "MANUAL"
+  }
+}

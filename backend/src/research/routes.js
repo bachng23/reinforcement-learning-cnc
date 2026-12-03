@@ -59,8 +59,20 @@ router.post('/demo/snapshots/:id/sessions', write, async (req, res) =>
 router.post('/demo/sessions/:id/incidents', write, async (req, res) =>
   ok(res, await situations.incident(req.user, parse(id, req.params.id), parse(situations.incidentSchema, req.body), key(req)), 201));
 router.get('/demo/sessions/:id/incidents', async (req, res) => {
-  parse(z.object({}).strict(), req.query);
-  ok(res, situations.incidents(await demo.read(req.user, parse(id, req.params.id))));
+  res.set('Cache-Control', 'no-store');
+  const sessionId = parse(id, req.params.id);
+  if (Object.keys(req.query).length > 0) {
+    return ok(res, await require('./demo-observation').read(req.user, sessionId, 'incidents', undefined, req.query));
+  }
+  const row = await demo.read(req.user, sessionId);
+  const base = situations.incidents(row);
+  try {
+    const obs = require('./demo-observation').readProjected(row, 'incidents', undefined, {});
+    return ok(res, { ...obs, ...base });
+  } catch (error) {
+    if (error?.code === 'DEMO_TRACE_INVALID') return ok(res, base);
+    throw error;
+  }
 });
 // Engineering simulation is isolated from immutable scientific campaign evidence.
 router.post('/demo/sessions', write, async (req, res) => {
@@ -83,6 +95,13 @@ router.get('/demo/sessions/:id/work-orders', async (req, res) => {
     throw new ApiError(400, 'INVALID_MACHINE_INDEX', 'Machine index is outside the session configuration');
   ok(res, workOrders.present(row, query));
 });
+for (const [suffix, kind, param] of [['observation', 'observation'], ['factory', 'factory'],
+  ['machines/:machineId', 'machine', 'machineId'], ['incidents/:incidentId', 'incident', 'incidentId']]) {
+  router.get(`/demo/sessions/:id/${suffix}`, async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    ok(res, await require('./demo-observation').read(req.user, parse(id, req.params.id), kind, param ? req.params[param] : undefined, req.query));
+  });
+}
 router.post('/demo/sessions/:id/commands', write, async (req,res) => {
   const shared = { revision: integer };
   const input = parse(z.discriminatedUnion('command', [

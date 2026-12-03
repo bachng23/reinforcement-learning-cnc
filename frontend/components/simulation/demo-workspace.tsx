@@ -1,4 +1,5 @@
 "use client";
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Pause, SkipForward, RotateCcw, ArrowRight, Activity, Maximize, Minimize, AlertTriangle, CheckCircle2 } from 'lucide-react';
@@ -8,6 +9,7 @@ import type { Simulation, Matching, SimulationRecord, Lane } from '@/lib/simulat
 import { policyNames, simulationTime } from '@/lib/simulation/clock';
 import { hasNewFailure, incidentNotifications } from '@/lib/simulation/presentation';
 import { MachineDetail } from './machine-detail';
+import { FactoryObservation } from './factory-observation';
 import { FactoryPreview } from './factory-preview';
 import { FleetView } from './fleet-view';
 import { FactoryDashboard } from './factory-dashboard';
@@ -48,6 +50,7 @@ export function DemoWorkspace({view='overview',initialId}: {view?:DemoView;initi
   return <AppShell {...heading}><SimulationWorkspace view={view} initialId={initialId} onHeading={setHeading}/></AppShell>;
 }
 function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId?:string;onHeading:(heading:WorkspaceHeading)=>void}) {
+  const pathname = usePathname();
   const user=useWorkspaceUser();const actor=useRef(user?.id);actor.current=user?.id;
   const acceptedActor=useRef(user?.id);
   const [layoutId, setLayoutId] = useState<LayoutId>('machining');
@@ -60,7 +63,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
   const [situationNotice,setSituationNotice]=useState('');
   const [running,updateRunning]=useState(false); const playback=useRef(false);
   const setRunning=useCallback((value:boolean|((previous:boolean)=>boolean))=>{const next=typeof value==='function'?value(playback.current):value;playback.current=next;if(next)setSituationNotice('');updateRunning(next);},[]);
-  const [automatic,setAutomatic]=useState(false); const [speed,setSpeed]=useState(2000);
+  const [automatic,setAutomatic]=useState(false); const [speed,setSpeed]=useState(pathname === '/overview' ? 1000 : 2000);
   const [pauseOnIncident,setPauseOnIncident]=useState(true);
   const [selectedMachine,setSelectedMachine]=useState<number|null>(null);
   const [selectedTechnician,setSelectedTechnician]=useState<number|null>(null);
@@ -154,19 +157,27 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
     const url = new URL(window.location.href); url.searchParams.delete('inspect');
     window.history.replaceState(null, '', url);
   }
-  const pathname = usePathname();
   const [localView, setLocalView] = useState<DemoView>(view);
   const activeView = pathname === '/overview' ? 'overview' : (Object.keys(routes) as DemoView[]).find(key => routes[key] === pathname) ?? localView;
+  const showObservation = activeView === 'overview' && pathname === '/overview';
   useEffect(()=>onHeading({title:labels[activeView],simulationId:session?.id,workshopId:layoutId}),[activeView,session?.id,layoutId,onHeading]);
 
   const openView=useCallback((nextView: DemoView, sessionId: string, workshop=layoutId) => {
     setLocalView(nextView);
     const url = new URL(window.location.href);
-    url.pathname = routes[nextView];
+    const fromObservation = showObservation || url.searchParams.get('returnTo') === 'overview';
+    url.pathname = nextView === 'overview' && fromObservation ? '/overview' : routes[nextView];
+    if (nextView === 'overview' && fromObservation) {
+      url.searchParams.delete('returnTo');
+      if (/^M[1-3]$/.test(url.searchParams.get('machine') ?? '')) url.searchParams.delete('machine');
+      url.searchParams.delete('incident');
+    } else if (fromObservation) {
+      url.searchParams.set('returnTo', 'overview');
+    }
     url.searchParams.set('session', sessionId);
     url.searchParams.set('workshop', workshop);
     window.history.replaceState(null, '', url);
-  },[layoutId]);
+  },[layoutId, showObservation]);
 
   const mounted=useRef(true);
   const commandAbort=useRef<AbortController | null>(null);
@@ -176,9 +187,9 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
   const [baselineOverride, setBaselineOverride] = useState<string | null>(null);
   const baselinePolicy = baselineOverride && baselineOverride !== primaryPolicy
     ? baselineOverride
-    : (primaryPolicy === 'corrective' ? 'risk' : 'corrective');
+    : showObservation ? (primaryPolicy === 'F' ? 'S' : 'F') : (primaryPolicy === 'corrective' ? 'risk' : 'corrective');
   const [releases, setReleases] = useState<{arm:string;case_id:string;available:boolean}[]>([]);
-  const [scenario,setScenario]=useState('base'); const [mode,setMode]=useState<'incident'|'policy'>('policy'); const [seed,setSeed]=useState('990000001');
+  const [scenario,setScenario]=useState('base'); const [mode,setMode]=useState<'incident'|'policy'>(showObservation ? 'incident' : 'policy'); const [seed,setSeed]=useState('990000001');
   const [setup,setSetup]=useState(false); const [capabilityError,setCapabilityError]=useState('');
   const [available,setAvailable]=useState<boolean>();
   const createIdentity=useRef<{input:string;key:string} | undefined>(undefined);
@@ -214,7 +225,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
     const changedSession=current.current?.id!==data.id;
     current.current=data;acceptedActor.current=actor.current;setSession(data);setError('');setNeedsReviewSync(false);
     try{sessionStorage.setItem('mcc-demo-session',data.id);}catch{}
-    const url=new URL(window.location.href);if(changedSession&&url.searchParams.get('session')!==data.id){url.searchParams.delete('machine');url.searchParams.delete('inspect');url.searchParams.delete('technician');}url.searchParams.set('session',data.id);url.searchParams.set('workshop',layout);window.history.replaceState(null,'',url);
+    const url=new URL(window.location.href);if(changedSession&&url.searchParams.get('session')!==data.id){url.searchParams.delete('machine');url.searchParams.delete('inspect');url.searchParams.delete('technician');url.searchParams.delete('incident');}url.searchParams.set('session',data.id);url.searchParams.set('workshop',layout);window.history.replaceState(null,'',url);
   },[]);
   useEffect(()=>{
     const abort=new AbortController();
@@ -236,7 +247,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
   },[scenario,primaryPolicy]);
   async function create(start=false) {
     if(locked.current)return;locked.current=true;setBusy(true);setRunning(false);setError('');
-    const body={case:scenario,seed,mode,primary:primaryPolicy,baseline:baselinePolicy,continuous:true};const input=JSON.stringify(body);
+    const body={case:scenario,seed,mode,primary:primaryPolicy,baseline:baselinePolicy,continuous:!showObservation};const input=JSON.stringify(body);
     if(createIdentity.current?.input!==input)createIdentity.current={input,key:crypto.randomUUID()};
     try{const data=await researchRequest<Simulation>('/demo/sessions',{body,key:createIdentity.current.key});if(!mounted.current)return;accept(data,layoutId);createIdentity.current=undefined;setSetup(false);setAutomatic(Boolean(data.continuous));setPauseOnIncident(!data.continuous);setSelectedMachine(null);setStation(null);openView('overview', data.id);setRunning(start);}
     catch(e){setError((e as Error).message);}finally{locked.current=false;setBusy(false);}
@@ -408,9 +419,9 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
   }
 
   const showSetup = setup || (!session && !loading);
-  const showFloor = activeView === 'overview' && factoryView === '3d' && Boolean(session) && !showSetup && !loading;
+  const showFloor = activeView === 'overview' && !showObservation && factoryView === '3d' && Boolean(session) && !showSetup && !loading;
   const status = session?.status === 'REVIEW' ? 'Awaiting decision'
-    : session?.status === 'COMPLETE' ? 'Complete'
+    : session?.status === 'COMPLETE' ? (showObservation ? 'Episode complete' : 'Complete')
     : running ? 'Running' : 'Paused';
   return <main ref={workspace} className={showFloor ? "simulation-workspace sim-floor-workspace" : "simulation-workspace"}>
     {situationPanel&&actorMatches&&<SituationPanels key={`${situationPanel}:${session?.id??'none'}`} mode={situationPanel} session={session} layoutId={layoutId} prepare={prepareSituation} execute={executeSituation} onOpened={openedSituation} onClose={()=>setSituationPanel(null)}/>}
@@ -457,8 +468,8 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
         {!/^99\d{7}$/.test(seed) && <p className="sim-footnote">Enter a 9-digit number starting with 99.</p>}
       </details>
       {available === false && <p role="status" className="sim-error">Simulation is unavailable for this scenario. {capabilityError}</p>}
-      <button className="research-primary" disabled={busy || available !== true || primaryPolicy===baselinePolicy || !policyAvailable(baselinePolicy) || !/^99\d{7}$/.test(seed)} onClick={() => void create(true)}>
-        {busy ? 'Starting…' : 'Start simulation'}
+      <button className="research-primary" disabled={busy || available !== true || primaryPolicy===baselinePolicy || !policyAvailable(baselinePolicy) || !/^99\d{7}$/.test(seed)} onClick={() => void create(!showObservation)}>
+        {busy ? 'Starting…' : showObservation ? 'Create simulation' : 'Start simulation'}
       </button>
     </section>}
     {loading && <p role="status">Loading simulator session…</p>}
@@ -485,7 +496,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
           <label className="sim-auto">
             <input type="checkbox" checked={automatic} disabled={busy}
               onChange={event => setAutomatic(event.target.checked)} />
-            Auto-approve decisions
+            {showObservation ? 'Auto-approve future policy decisions' : 'Auto-approve decisions'}
           </label>
           {showFloor ? <div className="sim-floor-speed">
             <span>Speed</span>
@@ -496,9 +507,9 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
               ))}
             </div>
           </div> : <select aria-label="Simulation speed" value={speed} onChange={event => setSpeed(Number(event.target.value))}>
-            <option value={2000}>1×</option>
-            <option value={1000}>2×</option>
-            <option value={400}>5×</option>
+            <option value={showObservation ? 1000 : 2000}>1×</option>
+            <option value={showObservation ? 500 : 1000}>2×</option>
+            <option value={showObservation ? 200 : 400}>5×</option>
           </select>}
           <div className="sim-playback-buttons">
           <button className="sim-button" disabled={session.status !== 'RUNNING' || busy || technicianBusy}
@@ -525,12 +536,18 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
         </button>
       </div>}
       {activeView === 'overview' && <>
+        {showObservation && <FactoryObservation key={`${user?.id}:${session.id}`} session={session}
+          scope={`${user?.id}:${session.id}`} busy={busy || needsReviewSync || !user || !['ADMIN', 'ENGINEER'].includes(user.role)}
+          setRunning={setRunning} onReload={() => void refreshSession()}
+          onPrepare={() => void command({command:'advance', autoApprove:false})}/>}
+        {!showObservation && <>
         {showFloor && <FactoryStatus lane={session.primary} workforce={technicianRead} onInspect={inspectTechnician} busy={technicianBusy}/>}
         {technicianRead.rows?.every(row=>row.availability==='ABSENT')&&session.primary.state.components.some(parts=>parts.some(part=>part.failed))&&<p role="status" className="sim-inspection-note">Repairs waiting · all technicians are absent. WAIT remains available while the server waits for eligible personnel.</p>}
         <section className={showFloor ? "sim-floor-panel" : "sim-panel sim-factory-panel"} aria-label="Factory floor">
           <div className="sim-panel-heading">
             {!showFloor && <h2>Machines and technicians</h2>}
             <div className="sim-floor-actions">
+              <Link className="sim-button" href={`/overview?session=${encodeURIComponent(session.id)}`}>Factory map and incidents</Link>
               {showFloor && session.pending && <button type="button" className="research-primary" onClick={() => openView('decision', session.id)}>
                 Review assignments <ArrowRight size={14} aria-hidden="true" />
               </button>}
@@ -563,6 +580,7 @@ function SimulationWorkspace({view,initialId,onHeading}:{view:DemoView;initialId
           {!notifications.length&&<p className="sim-footnote">No incidents recorded.</p>}
           <InjectedIncidents session={session} read={incidentRead} onInspect={inspectMachine}/>
         </section>}
+        </>}
       </>}
       {activeView==='overview'&&!showFloor&&<section className="sim-panel"><TechnicianActivity session={session} onInspect={inspectTechnician}/></section>}
       {activeView === 'dashboard' && <><div className="sim-dashboard-toolbar">{workshopField}<p>{selectedLayout.description}</p><button className="sim-button" disabled={busy} onClick={()=>void refreshSession()}><RotateCcw size={14}/> Refresh data</button><button className="sim-button" onClick={()=>openView('overview',session.id)}>Open simulation <ArrowRight size={14}/></button></div><FactoryDashboard session={session} layout={selectedLayout} onSelectMachine={machine=>{selectStation(machine);openView('overview',session.id);}} /></>}

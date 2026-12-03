@@ -1,0 +1,12 @@
+{
+  "kind": "error",
+  "status": 401,
+  "payload": {
+    "success": false,
+    "error": {
+      "code": "UNAUTHORIZED",
+      "message": "Synthetic acceptance example"
+    },
+    "requestId": "synthetic-fixture-request"
+  }
+}

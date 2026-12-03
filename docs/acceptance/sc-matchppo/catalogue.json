@@ -1,0 +1,14 @@
+{
+  "version": "sc-matchppo-acceptance-catalogue/1",
+  "scope": "runtime-catalogue",
+  "baseSha": "f8ebf7cbbd78d31b944b168b4a37174893f68489",
+  "status": "BLOCKED",
+  "releaseId": null,
+  "reason": "OWNER_RUNTIME_CONFIGURATION_MISSING",
+  "seedSearch": {"candidates": [991234321], "executed": 0, "maxSeeds": 1, "additionalSearchAuthorized": false},
+  "geometry": {"lines": 4, "machinesPerLine": 6, "technicians": 3, "shiftHours": 4, "horizonHours": 96, "stepSeconds": 3600},
+  "presets": [
+    {"preset": "stable-50", "seed": 991234321, "status": "BLOCKED", "expected": {"initialSensors": 12, "finalSensors": 12, "dropoutHour": null}, "actual": null, "markers": []},
+    {"preset": "dropout-50", "seed": 991234321, "status": "BLOCKED", "expected": {"initialSensors": 12, "finalSensors": 4, "dropoutHour": 48, "sensorLossEvents": 8}, "actual": null, "markers": []}
+  ]
+}
